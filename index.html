@@ -328,7 +328,9 @@
   <!-- Application Logic & Trilingual Content Store -->
   <script>
     // =========================================================================
-    // 1. TRILINGUAL UI TRANSLATIONS (Essential Excel Terms Preserved in English)
+    // 1. TRILINGUAL UI STRINGS (English / සිංහල / தமிழ்)
+    // Essential Excel terms (VLOOKUP, XLOOKUP, Pivot Table, Formula, etc.)
+    // are kept in English across all languages for practical office usage.
     // =========================================================================
     const UI_STRINGS = {
       en: {
@@ -338,8 +340,8 @@
         heroDesc: "Practical, easy-to-follow tutorials with real-world examples. Essential Excel keywords remain in English so you can work confidently in any office environment.",
         searchPlaceholder: "Search tutorials, e.g., VLOOKUP, Pivot Table, SUMIFS, Shortcuts...",
         clearBtn: "Clear",
-        readTutorial: "Read Tutorial",
         backToTutorials: "Back to Tutorials",
+        readTutorial: "Read Guide",
         emptyTitle: "No matching tutorials found",
         emptyDesc: "Try searching for another Excel formula or reset your category filter.",
         emptyResetBtn: "Show All Tutorials",
@@ -349,7 +351,6 @@
         playgroundSelectLabel: "Choose an Excel Formula to Test",
         simulatorResultLabel: "Cell Output Result",
         footerNote: "Designed for fast learning with essential Excel keywords preserved in English.",
-        showingCount: (n) => `Showing ${n} tutorial${n === 1 ? '' : 's'}`,
         categories: {
           all: "All Tutorials",
           basics: "Basics",
@@ -362,80 +363,81 @@
           Beginner: "Beginner",
           Intermediate: "Intermediate",
           Advanced: "Advanced"
-        }
+        },
+        showingCount: (count) => `Showing ${count} ${count === 1 ? "tutorial" : "tutorials"}`
       },
       si: {
         navSubtitle: "පියවරෙන් පියවර Excel පාඩම්",
-        heroBadge: "Microsoft Excel සහ Google Sheets මාර්ගෝපදේශ",
-        heroTitle: '<span class="text-excel-600">Excel</span> Formulas, Pivot Tables සහ Data Analysis පහසුවෙන් ඉගෙන ගන්න',
-        heroDesc: "ප්‍රායෝගික උදාහරණ සහිත සරල පාඩම් මාලාව. ඔබට ඕනෑම Office එකක පහසුවෙන් වැඩ කිරීමට හැකි වන පරිදි අත්‍යවශ්‍ය Excel වචන (Formulas, Cell, Workbook) ඉංග්‍රීසියෙන්ම තබා ඇත.",
-        searchPlaceholder: "ටියුටෝරියල් සොයන්න... උදා: VLOOKUP, Pivot Table, SUMIFS, Shortcuts...",
+        heroBadge: "Microsoft Excel & Google Sheets මාර්ගෝපදේශ",
+        heroTitle: '<span class="text-excel-600">Excel</span> Formulas, Pivot Tables සහ Data Analysis පහසුවෙන් ඉගෙන ගනිමු',
+        heroDesc: "සැබෑ උදාහරණ සමඟ සරල Excel පාඩම්. කාර්යාල වැඩකටයුතු වලදී පහසු වීමට VLOOKUP, XLOOKUP, Pivot Table, Formula වැනි අත්‍යවශ්‍ය Excel වචන ඉංග්‍රීසියෙන්ම තබා ඇත.",
+        searchPlaceholder: "පාඩම් සොයන්න, උදා: VLOOKUP, Pivot Table, SUMIFS, Shortcuts...",
         clearBtn: "මකන්න",
+        backToTutorials: "පාඩම් වෙත ආපසු යන්න",
         readTutorial: "පාඩම කියවන්න",
-        backToTutorials: "සියලුම පාඩම් වෙත",
         emptyTitle: "ගැලපෙන පාඩම් හමු නොවීය",
-        emptyDesc: "වෙනත් Excel Formula එකක් හෝ Category එකක් තෝරා නැවත උත්සාහ කරන්න.",
+        emptyDesc: "වෙනත් Excel Formula එකක් සොයන්න හෝ Category Filter එක Reset කරන්න.",
         emptyResetBtn: "සියලුම පාඩම් පෙන්වන්න",
-        playgroundTitle: "Interactive Excel Formula පරීක්ෂා කරන්න",
-        playgroundBadge: "Live Cell Simulator",
-        playgroundDesc: "පහත Sales Workbook වගුව භාවිතා කර ප්‍රධාන Excel Formulas ක්‍රියා කරන ආකාරය සජීවීව අත්හදා බලන්න:",
+        playgroundTitle: "Interactive Excel Formula Playground",
+        playgroundBadge: "සජීවී Cell Simulator",
+        playgroundDesc: "මෙම Sales Workbook Table එක මත ප්‍රධාන Excel Formulas ක්‍රියා කරන ආකාරය මෙතැනින්ම පරීක්ෂා කර බලන්න:",
         playgroundSelectLabel: "පරීක්ෂා කිරීමට Excel Formula එකක් තෝරන්න",
-        simulatorResultLabel: "Cell ප්‍රතිඵලය (Output)",
-        footerNote: "අත්‍යවශ්‍ය Excel තාක්ෂණික වචන ඉංග්‍රීසියෙන් තබා පහසුවෙන් ඉගෙනීමට නිර්මාණය කර ඇත.",
-        showingCount: (n) => `පාඩම් ${n} ක් පෙන්වයි`,
+        simulatorResultLabel: "Cell Output ප්‍රතිඵලය",
+        footerNote: "අත්‍යවශ්‍ය Excel වචන ඉංග්‍රීසියෙන්ම තබා වේගයෙන් ඉගෙන ගැනීමට නිර්මාණය කර ඇත.",
         categories: {
-          all: "සියලුම පාඩම් (All)",
-          basics: "මූලික කරුණු (Basics)",
+          all: "සියලුම පාඩම්",
+          basics: "Basics (මූලික)",
           formulas: "Formulas & Functions",
           pivots: "Pivot Tables",
           analysis: "Data Analysis",
           shortcuts: "Shortcuts & Tips"
         },
         levels: {
-          Beginner: "Beginner (මූලික)",
-          Intermediate: "Intermediate (මධ්‍යම)",
-          Advanced: "Advanced (උසස්)"
-        }
+          Beginner: "Beginner",
+          Intermediate: "Intermediate",
+          Advanced: "Advanced"
+        },
+        showingCount: (count) => `පාඩම් ${count}ක් පෙන්වයි`
       },
       ta: {
         navSubtitle: "படிப்படியான Excel பாடங்கள்",
         heroBadge: "Microsoft Excel & Google Sheets வழிகாட்டிகள்",
-        heroTitle: '<span class="text-excel-600">Excel</span> Formulas, Pivot Tables & Data Analysis எளிதாகக் கற்றுக்கொள்ளுங்கள்',
-        heroDesc: "நடைமுறை உதாரணங்களுடன் கூடிய எளிய பாடங்கள். எந்தவொரு அலுவலகத்திலும் நம்பிக்கையுடன் பணியாற்ற அத்தியாவசிய Excel சொற்கள் (Formulas, Cell, Workbook) ஆங்கிலத்திலேயே வைக்கப்பட்டுள்ளன.",
-        searchPlaceholder: "பாடங்களைத் தேடுங்கள்... எ.கா: VLOOKUP, Pivot Table, SUMIFS...",
+        heroTitle: '<span class="text-excel-600">Excel</span> Formulas, Pivot Tables & Data Analysis எளிதாகக் கற்கலாம்',
+        heroDesc: "நடைமுறை உதாரணங்களுடன் கூடிய எளிய Excel பாடங்கள். அலுவலகப் பணிகளில் எளிதாகப் பயன்படுத்த VLOOKUP, XLOOKUP, Pivot Table, Formula போன்ற முக்கிய Excel சொற்கள் ஆங்கிலத்திலேயே உள்ளன.",
+        searchPlaceholder: "பாடங்களைத் தேடுங்கள், எ.கா: VLOOKUP, Pivot Table, SUMIFS, Shortcuts...",
         clearBtn: "அழி",
-        readTutorial: "பாடத்தைப் படிக்கவும்",
-        backToTutorials: "அனைத்து பாடங்களுக்கும்",
+        backToTutorials: "பாடங்களுக்குத் திரும்புக",
+        readTutorial: "பாடம் படிக்க",
         emptyTitle: "பொருத்தமான பாடங்கள் எதுவும் இல்லை",
-        emptyDesc: "வேறு Excel Formula அல்லது Category-ஐத் தேர்ந்தெடுத்து மீண்டும் முயற்சிக்கவும்.",
-        emptyResetBtn: "அனைத்து பாடங்களையும் காட்டு",
-        playgroundTitle: "Interactive Excel Formula சோதனைக்கூடம்",
-        playgroundBadge: "Live Cell Simulator",
-        playgroundDesc: "கீழே உள்ள Sales Workbook அட்டவணையில் முக்கிய Excel Formulas எவ்வாறு செயல்படுகின்றன என்பதை நேரடியாகச் சோதித்துப் பாருங்கள்:",
+        emptyDesc: "வேறு Excel Formula-வைத் தேடுங்கள் அல்லது Category Filter-ஐ மீட்டமைக்கவும்.",
+        emptyResetBtn: "அனைத்துப் பாடங்களையும் காட்டு",
+        playgroundTitle: "Interactive Excel Formula Playground",
+        playgroundBadge: "நேரலை Cell Simulator",
+        playgroundDesc: "இந்த Sales Workbook Table-ல் முக்கிய Excel Formulas எவ்வாறு செயல்படுகின்றன என்பதை இங்கேயே சோதித்துப் பாருங்கள்:",
         playgroundSelectLabel: "சோதிக்க ஒரு Excel Formula-வைத் தேர்ந்தெடுக்கவும்",
-        simulatorResultLabel: "Cell வெளியீடு (Output)",
-        footerNote: "அத்தியாவசிய Excel தொழில்நுட்பச் சொற்கள் ஆங்கிலத்தில் பாதுகாக்கப்பட்டு எளிதாகக் கற்க வடிவமைக்கப்பட்டுள்ளது.",
-        showingCount: (n) => `${n} பாடங்கள் காட்டப்படுகின்றன`,
+        simulatorResultLabel: "Cell Output முடிவு",
+        footerNote: "முக்கிய Excel சொற்களை ஆங்கிலத்திலேயே வைத்து வேகமாகக் கற்க வடிவமைக்கப்பட்டுள்ளது.",
         categories: {
-          all: "அனைத்தும் (All)",
-          basics: "அடிப்படைகள் (Basics)",
+          all: "அனைத்துப் பாடங்கள்",
+          basics: "Basics (அடிப்படை)",
           formulas: "Formulas & Functions",
           pivots: "Pivot Tables",
           analysis: "Data Analysis",
           shortcuts: "Shortcuts & Tips"
         },
         levels: {
-          Beginner: "Beginner (ஆரம்பம்)",
-          Intermediate: "Intermediate (நடுத்தர)",
-          Advanced: "Advanced (மேம்பட்ட)"
-        }
+          Beginner: "Beginner",
+          Intermediate: "Intermediate",
+          Advanced: "Advanced"
+        },
+        showingCount: (count) => `${count} பாடங்கள் காட்டப்படுகின்றன`
       }
     };
 
     // =========================================================================
-    // 2. MODULAR ARTICLES REGISTRY (16 COMPLETE TRILINGUAL TUTORIALS)
+    // 2. MODULAR ARTICLES REGISTRY (Loaded from articles/index.json + Fallback)
     // =========================================================================
-    const ARTICLES_REGISTRY = [
+    let ARTICLES_REGISTRY = [
       // --- NEW ARTICLE 1 ---
       {
         id: "if-and-or-logical-functions",
@@ -1361,6 +1363,38 @@
       }
     ];
 
+    // Fetches external articles/index.json when hosted over HTTP(S) so new articles
+    // can be added without touching index.html.
+    async function loadExternalArticlesManifest() {
+      if (!window.location.protocol.startsWith('http')) return;
+      try {
+        const response = await fetch('articles/index.json?v=' + Date.now());
+        if (!response.ok) return;
+        const manifest = await response.json();
+        const items = Array.isArray(manifest) ? manifest : manifest.articles;
+        if (!Array.isArray(items) || items.length === 0) return;
+
+        // Merge manifest entries with fallback registry entries by id
+        const fallbackMap = new Map(ARTICLES_REGISTRY.map((item) => [item.id, item]));
+        ARTICLES_REGISTRY = items.map((item) => {
+          const fallback = fallbackMap.get(item.id);
+          return {
+            ...fallback,
+            ...item,
+            content: item.content || (fallback ? fallback.content : {
+              en: '<p>Loading tutorial...</p>',
+              si: '<p>පාඩම Load වෙමින් පවතී...</p>',
+              ta: '<p>பாடம் ஏற்றப்படுகிறது...</p>'
+            })
+          };
+        });
+
+        renderTutorialCards();
+      } catch (err) {
+        // Keep built-in ARTICLES_REGISTRY if index.json is not yet created
+      }
+    }
+
     // =========================================================================
     // 3. STATE MANAGEMENT
     // =========================================================================
@@ -1375,6 +1409,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderUI();
       runFormulaSimulator();
+      loadExternalArticlesManifest();
     });
 
     function setLanguage(lang) {

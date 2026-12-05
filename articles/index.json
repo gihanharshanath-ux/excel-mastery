@@ -1,0 +1,76 @@
+{
+  "articles": [
+    {
+      "id": "power-query-basics",
+      "htmlFile": "articles/power-query-basics.html",
+      "category": "analysis",
+      "level": "Intermediate",
+      "readTime": "7 min",
+      "keywords": "Power Query ETL transform merge append combine files CSV",
+      "title": {
+        "en": "Getting Started with Power Query: Automate Data Cleaning",
+        "si": "Power Query මූලික කරුණු: Data පිරිසිදු කිරීම ස්වයංක්‍රීය කරමු",
+        "ta": "Power Query அடிப்படைகள்: Data சுத்தம் செய்வதைத் தானியக்கமாக்குங்கள்"
+      },
+      "summary": {
+        "en": "Combine multiple Excel or CSV files from a folder and repeat cleaning steps with one click.",
+        "si": "Folder එකක ඇති Excel හෝ CSV ගොනු කිහිපයක් එකට එකතු කර, එක් Click එකකින් Data සකස් කරන ආකාරය.",
+        "ta": "ஒரு Folder-ல் உள்ள பல Excel அல்லது CSV கோப்புகளை இணைத்து, ஒரே Click-ல் Data-வைச் சுத்தம் செய்யுங்கள்."
+      }
+    },
+    {
+      "id": "dynamic-array-functions",
+      "htmlFile": "articles/dynamic-array-functions.html",
+      "category": "formulas",
+      "level": "Intermediate",
+      "readTime": "6 min",
+      "keywords": "UNIQUE SORT FILTER dynamic array spill Excel 365",
+      "title": {
+        "en": "Dynamic Arrays: Master UNIQUE, SORT, and FILTER",
+        "si": "Dynamic Arrays: UNIQUE, SORT, සහ FILTER Formulas භාවිතය",
+        "ta": "Dynamic Arrays: UNIQUE, SORT மற்றும் FILTER பயன்பாடு"
+      },
+      "summary": {
+        "en": "Use modern spill formulas to extract unique lists, sort live data, and filter records dynamically.",
+        "si": "Duplicate නැති List එකක් ලබා ගැනීමට සහ Data ස්වයංක්‍රීයව Filter කර Sort කිරීමට නවීන Formulas භාවිතා කරමු.",
+        "ta": "நவீன Spill Formulas மூலம் Unique பட்டியல்களை எடுக்கவும், Data-வை நேரடியாக Filter மற்றும் Sort செய்யவும் கற்றுக்கொள்ளுங்கள்."
+      }
+    },
+    {
+      "id": "protect-sheet-workbook",
+      "htmlFile": "articles/protect-sheet-workbook.html",
+      "category": "basics",
+      "level": "Beginner",
+      "readTime": "5 min",
+      "keywords": "Protect Sheet Workbook lock cells password security formulas",
+      "title": {
+        "en": "Protect Sheets & Lock Formulas with Passwords",
+        "si": "Sheet සහ Formulas වලට Password දමා ආරක්ෂා කරන ආකාරය",
+        "ta": "Sheet மற்றும் Formulas-க்கு Password இட்டுப் பாதுகாப்பது எப்படி?"
+      },
+      "summary": {
+        "en": "Allow team members to enter data in specific input cells while locking your formulas from accidental edits.",
+        "si": "අනෙක් අයට අදාළ Cells වලට පමණක් Data ඇතුළත් කිරීමට ඉඩ දී, ඔබේ Formulas වෙනස් කිරීම වැළැක්වීම.",
+        "ta": "குறிப்பிட்ட Input Cells-ல் மட்டும் Data உள்ளிட அனுமதித்து, உங்கள் Formulas மாற்றப்படுவதைத் தடுக்கவும்."
+      }
+    },
+    {
+      "id": "named-ranges-auditing",
+      "htmlFile": "articles/named-ranges-auditing.html",
+      "category": "formulas",
+      "level": "Intermediate",
+      "readTime": "6 min",
+      "keywords": "Named Ranges Name Manager Trace Precedents Dependents Formula Auditing",
+      "title": {
+        "en": "Named Ranges & Formula Auditing Tools",
+        "si": "Named Ranges සහ Formula Auditing මෙවලම් භාවිතය",
+        "ta": "Named Ranges மற்றும் Formula Auditing கருவிகள்"
+      },
+      "summary": {
+        "en": "Make complex formulas readable with Named Ranges and trace errors visually using Precedents and Dependents.",
+        "si": "සංකීර්ණ Formulas පහසුවෙන් කියවිය හැකි වන පරිදි Named Ranges සාදා, Formula සම්බන්ධතා පරීක්ෂා කරමු.",
+        "ta": "Named Ranges மூலம் Formulas-ஐ எளிதாகப் புரியும்படி மாற்றி, Precedents மற்றும் Dependents மூலம் பிழைகளைக் கண்டறியவும்."
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<!-- articles/dynamic-array-functions.html -->
+<div data-lang="en">
+<h2 class="text-xl font-bold text-slate-900">How Dynamic Array Formulas Work</h2>
+  <p>In Excel 365 and Excel 2021+, a single formula can return multiple values that automatically <strong>spill</strong> into neighboring cells.</p>
+  <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 mt-4 flex items-center justify-between gap-2">
+    <span>=SORT(UNIQUE(FILTER(A2:A100, B2:B100="Active")))</span>
+    <button onclick="copyText('=SORT(UNIQUE(FILTER(A2:A100, B2:B100="Active")))')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+  </div>
+  <p class="mt-4">This single formula filters only <strong>Active</strong> rows, removes duplicates with <strong>UNIQUE</strong>, and sorts them alphabetically with <strong>SORT</strong>.</p>
+</div>
+
+<div data-lang="si">
+<h2 class="text-xl font-bold text-slate-900">Dynamic Array Formulas ක්‍රියා කරන ආකාරය</h2>
+  <p>Excel 365 සහ Excel 2021+ වලදී එක් Cell එකක ලියන Formula එකකින් ප්‍රතිඵල කිහිපයක් අවට Cells වලට ස්වයංක්‍රීයව පැතිරීම (<strong>Spill</strong>) සිදුවේ.</p>
+  <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 mt-4 flex items-center justify-between gap-2">
+    <span>=SORT(UNIQUE(FILTER(A2:A100, B2:B100="Active")))</span>
+    <button onclick="copyText('=SORT(UNIQUE(FILTER(A2:A100, B2:B100="Active")))')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+  </div>
+  <p class="mt-4">මෙම Formula එක මගින් <strong>Active</strong> දත්ත පමණක් <strong>FILTER</strong> කර, අනුපිටපත් (Duplicates) <strong>UNIQUE</strong> මගින් ඉවත් කර, <strong>SORT</strong> මගින් පිළිවෙලට සකසයි.</p>
+</div>
+
+<div data-lang="ta">
+<h2 class="text-xl font-bold text-slate-900">Dynamic Array Formulas செயல்படும் விதம்</h2>
+  <p>Excel 365 மற்றும் Excel 2021+ பதிப்புகளில், ஒரே Cell-ல் எழுதும் Formula பல மதிப்புகளை அருகிலுள்ள Cells-க்கு தானாகவே <strong>Spill</strong> செய்யும்.</p>
+  <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 mt-4 flex items-center justify-between gap-2">
+    <span>=SORT(UNIQUE(FILTER(A2:A100, B2:B100="Active")))</span>
+    <button onclick="copyText('=SORT(UNIQUE(FILTER(A2:A100, B2:B100="Active")))')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+  </div>
+  <p class="mt-4">இந்த Formula <strong>Active</strong> வரிசைகளை மட்டும் <strong>FILTER</strong> செய்து, நகல்களை <strong>UNIQUE</strong> மூலம் நீக்கி, <strong>SORT</strong> மூலம் வரிசைப்படுத்தும்.</p>
+</div>

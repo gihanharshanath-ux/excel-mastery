@@ -35,7 +35,6 @@
     };
   </script>
   <style>
-    /* Custom scrollbar & smooth transitions */
     body {
       font-family: 'Inter', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
       background-color: #f8fafc;
@@ -57,7 +56,7 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-excel-100 selection:text-excel-800">
 
-  <!-- Toast Notification Banner (Replaces alert()) -->
+  <!-- Toast Notification Banner -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Top Navigation Header -->
@@ -66,7 +65,6 @@
       <!-- Brand Logo -->
       <button onclick="showHomeView()" class="flex items-center gap-2.5 text-left group focus:outline-none">
         <div class="w-10 h-10 rounded-xl bg-excel-600 text-white flex items-center justify-center shadow-sm group-hover:bg-excel-700 transition">
-          <!-- Excel-style Grid Icon -->
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <rect x="3" y="3" width="18" height="18" rx="3" />
             <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
@@ -150,7 +148,7 @@
 
         <!-- Article Count Indicator -->
         <div class="text-xs sm:text-sm font-medium text-slate-500 shrink-0">
-          <span id="results-count">Showing 6 tutorials</span>
+          <span id="results-count">Showing 16 tutorials</span>
         </div>
       </div>
 
@@ -279,7 +277,7 @@
     </section>
   </main>
 
-  <!-- ARTICLE READER VIEW (Hidden by default, shown when a card is clicked) -->
+  <!-- ARTICLE READER VIEW -->
   <section id="article-view" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
     <!-- Top Back Navigation -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -308,7 +306,7 @@
         </p>
       </div>
 
-      <!-- Article Dynamic HTML Body (Loaded from separate HTML file OR built-in content) -->
+      <!-- Article Dynamic HTML Body -->
       <div id="reader-body" class="p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed text-base">
         <!-- Injected dynamically -->
       </div>
@@ -435,16 +433,571 @@
     };
 
     // =========================================================================
-    // 2. MODULAR ARTICLES REGISTRY (DEVELOPER GUIDE)
-    // =========================================================================
-    // HOW TO ADD NEW EXTERNAL HTML ARTICLES:
-    // 1. Create a separate HTML file inside your `articles/` folder (e.g., `articles/index-match.html`).
-    // 2. Inside that HTML file, wrap each language version in `<div data-lang="en">...</div>`,
-    //    `<div data-lang="si">...</div>`, and `<div data-lang="ta">...</div>`.
-    // 3. Add a new object to `ARTICLES_REGISTRY` below with `htmlFile: "articles/index-match.html"`.
-    //    It will automatically appear as a categorized card on the Home Page!
+    // 2. MODULAR ARTICLES REGISTRY (16 COMPLETE TRILINGUAL TUTORIALS)
     // =========================================================================
     const ARTICLES_REGISTRY = [
+      // --- NEW ARTICLE 1 ---
+      {
+        id: "if-and-or-logical-functions",
+        htmlFile: "articles/if-and-or.html",
+        category: "formulas",
+        level: "Beginner",
+        readTime: "6 min",
+        keywords: "IF AND OR IFS logical condition true false pass fail bonus",
+        title: {
+          en: "Decision Making in Excel with IF, AND, OR & IFS Functions",
+          si: "IF, AND, OR සහ IFS භාවිතා කර Excel වල ස්වයංක්‍රීය තීරණ ගන්නා ආකාරය",
+          ta: "IF, AND, OR & IFS மூலம் Excel-ல் தானியங்கி முடிவுகளை எடுப்பது எப்படி?"
+        },
+        summary: {
+          en: "Automate Pass/Fail grades, sales commission rules, and multi-condition logic tests without manual checking.",
+          si: "විභාග ලකුණු වල Pass/Fail තීරණය කිරීම සහ Sales Bonus ගණනය කිරීම Logical Formulas මගින් පහසුවෙන් කරගන්න.",
+          ta: "தேர்வு மதிப்பெண்களில் Pass/Fail மற்றும் Sales Bonus கணக்கீடுகளை Logical Formulas மூலம் தானியக்கமாக்குங்கள்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">1. Basic IF Statement Structure</h2>
+            <p>The <strong>IF</strong> function checks whether a condition is met and returns one value if <strong>TRUE</strong>, and another if <strong>FALSE</strong>.</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm flex items-center justify-between gap-2">
+              <span>=IF(B2>=50, "Pass", "Fail")</span>
+              <button onclick="copyText('=IF(B2>=50, &quot;Pass&quot;, &quot;Fail&quot;)')" class="px-3 py-1 rounded-lg bg-white/10 text-white font-sans text-xs">Copy</button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. Combining IF with AND / OR</h2>
+            <p>Use <strong>AND</strong> when <em>all</em> conditions must be true (e.g., Attendance &gt; 80% AND Exam Marks &gt;= 50):</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=IF(AND(B2>=50, C2>0.8), "Eligible", "Not Eligible")</span>
+              <button onclick="copyText('=IF(AND(B2>=50, C2>0.8), &quot;Eligible&quot;, &quot;Not Eligible&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">1. මූලික IF Formula එක</h2>
+            <p><strong>IF</strong> Function එක මගින් යම් කොන්දේසියක් සත්‍ය (<strong>TRUE</strong>) නම් එක් පිළිතුරක් ද, අසත්‍ය (<strong>FALSE</strong>) නම් වෙනත් පිළිතුරක් ද ලබා දෙයි.</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm flex items-center justify-between gap-2">
+              <span>=IF(B2>=50, "Pass", "Fail")</span>
+              <button onclick="copyText('=IF(B2>=50, &quot;Pass&quot;, &quot;Fail&quot;)')" class="px-3 py-1 rounded-lg bg-white/10 text-white font-sans text-xs">Copy</button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. IF සමඟ AND / OR එකතු කිරීම</h2>
+            <p>කොන්දේසි දෙකම සම්පූර්ණ විය යුතු විට (උදා: ලකුණු 50 ට වැඩි සහ පැමිණීම 80% ට වැඩි නම්) <strong>AND</strong> භාවිතා කරන්න:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=IF(AND(B2>=50, C2>0.8), "Eligible", "Not Eligible")</span>
+              <button onclick="copyText('=IF(AND(B2>=50, C2>0.8), &quot;Eligible&quot;, &quot;Not Eligible&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">1. அடிப்படை IF Formula அமைப்பு</h2>
+            <p><strong>IF</strong> Function ஒரு நிபந்தனை உண்மையா (<strong>TRUE</strong>) எனச் சரிபார்த்து ஒரு மதிப்பையும், பொய்யானால் (<strong>FALSE</strong>) மற்றொரு மதிப்பையும் வழங்கும்.</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm flex items-center justify-between gap-2">
+              <span>=IF(B2>=50, "Pass", "Fail")</span>
+              <button onclick="copyText('=IF(B2>=50, &quot;Pass&quot;, &quot;Fail&quot;)')" class="px-3 py-1 rounded-lg bg-white/10 text-white font-sans text-xs">Copy</button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. IF உடன் AND / OR இணைத்தல்</h2>
+            <p>இரண்டு நிபந்தனைகளும் பூர்த்தியாக வேண்டும் என்றால் (எ.கா: மதிப்பெண் &gt;= 50 மற்றும் வருகை &gt; 80%) <strong>AND</strong> பயன்படுத்தவும்:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=IF(AND(B2>=50, C2>0.8), "Eligible", "Not Eligible")</span>
+              <button onclick="copyText('=IF(AND(B2>=50, C2>0.8), &quot;Eligible&quot;, &quot;Not Eligible&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `
+        }
+      },
+
+      // --- NEW ARTICLE 2 ---
+      {
+        id: "index-match-combo",
+        htmlFile: "articles/index-match.html",
+        category: "formulas",
+        level: "Advanced",
+        readTime: "7 min",
+        keywords: "INDEX MATCH lookup dynamic column left VLOOKUP alternative",
+        title: {
+          en: "INDEX & MATCH: The Classic Power Combo for Flexible Lookups",
+          si: "INDEX සහ MATCH: VLOOKUP වලට වඩා බලවත් Dynamic Lookup ක්‍රමය",
+          ta: "INDEX & MATCH: VLOOKUP-ஐ விட சக்திவாய்ந்த Dynamic Lookup முறை"
+        },
+        summary: {
+          en: "Works in every version of Excel! Learn why financial analysts prefer INDEX + MATCH over VLOOKUP for large workbooks.",
+          si: "ඕනෑම Excel Version එකක වැඩ කරන, අලුතින් Columns එකතු කළත් Formula එක වරදින්නේ නැති INDEX + MATCH ක්‍රමය ඉගෙන ගන්න.",
+          ta: "அனைத்து Excel பதிப்புகளிலும் செயல்படும் மற்றும் புதிய Columns சேர்த்தாலும் உடையாத INDEX + MATCH முறையைக் கற்றுக்கொள்ளுங்கள்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">How INDEX and MATCH Work Together</h2>
+            <p><strong>MATCH</strong> finds the row position number of your lookup item, and <strong>INDEX</strong> retrieves the value from that exact row in your target column.</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=INDEX(B2:B50, MATCH(E2, A2:A50, 0))</span>
+              <button onclick="copyText('=INDEX(B2:B50, MATCH(E2, A2:A50, 0))')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+            <ul class="list-disc pl-6 space-y-2 mt-4">
+              <li><strong>No Column Index Counting:</strong> You never have to count column numbers like 1, 2, 3, 14.</li>
+              <li><strong>Immune to Inserted Columns:</strong> Inserting or deleting columns in your sheet will never break the result.</li>
+            </ul>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">INDEX සහ MATCH එකට ක්‍රියා කරන ආකාරය</h2>
+            <p><strong>MATCH</strong> මගින් ඔබ සොයන අගය තිබෙන Row අංකය සොයා දෙන අතර, <strong>INDEX</strong> මගින් අදාළ Column එකේ එම Row අංකයට අයත් Data ලබා දෙයි.</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=INDEX(B2:B50, MATCH(E2, A2:A50, 0))</span>
+              <button onclick="copyText('=INDEX(B2:B50, MATCH(E2, A2:A50, 0))')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+            <ul class="list-disc pl-6 space-y-2 mt-4">
+              <li><strong>Column අංක ගණන් කිරීමට අවශ්‍ය නැත:</strong> VLOOKUP වලදී මෙන් 1, 2, 3 ලෙස Columns ගණන් කිරීමට අවශ්‍ය නොවේ.</li>
+              <li><strong>වම් පස Columns වලින් Data ලබා ගත හැක:</strong> Table එකේ ඕනෑම පැත්තක ඇති Data සෙවිය හැක.</li>
+            </ul>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">INDEX மற்றும் MATCH இணைந்து செயல்படும் விதம்</h2>
+            <p><strong>MATCH</strong> நீங்கள் தேடும் மதிப்பின் Row எண்ணைக் கண்டறியும், <strong>INDEX</strong> அந்த Row எண்ணில் உள்ள Data-வை இலக்கு Column-லிருந்து எடுத்துத் தரும்.</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=INDEX(B2:B50, MATCH(E2, A2:A50, 0))</span>
+              <button onclick="copyText('=INDEX(B2:B50, MATCH(E2, A2:A50, 0))')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+            <ul class="list-disc pl-6 space-y-2 mt-4">
+              <li><strong>Column எண்களை எண்ணத் தேவையில்லை:</strong> VLOOKUP போல 1, 2, 3 என Columns எண்ண வேண்டிய அவசியமில்லை.</li>
+              <li><strong>இடதுபுற Columns-லிருந்தும் Data பெறலாம்:</strong> Table-ன் எந்தப் பக்கத்திலும் உள்ள Data-வைத் தேடலாம்.</li>
+            </ul>
+          `
+        }
+      },
+
+      // --- NEW ARTICLE 3 ---
+      {
+        id: "data-validation-dropdown",
+        htmlFile: "articles/data-validation.html",
+        category: "analysis",
+        level: "Beginner",
+        readTime: "5 min",
+        keywords: "Data Validation Dropdown List prevent errors input restriction",
+        title: {
+          en: "Create Clean Dropdown Lists with Excel Data Validation",
+          si: "Data Validation භාවිතා කර Excel වල Dropdown Lists සාදන ආකාරය",
+          ta: "Excel Data Validation மூலம் Dropdown Lists உருவாக்குவது எப்படி?"
+        },
+        summary: {
+          en: "Prevent spelling mistakes and invalid entries in shared spreadsheets by adding clickable dropdown menus to cells.",
+          si: "හවුලේ භාවිතා කරන Excel Sheets වල වැරදි Data ඇතුළත් කිරීම වැළැක්වීමට Dropdown Lists එකතු කරන ආකාරය ඉගෙන ගන්න.",
+          ta: "பகிரப்பட்ட Excel Sheets-ல் எழுத்துப் பிழைகள் மற்றும் தவறான Data உள்ளிடுவதைத் தடுக்க Dropdown Lists சேர்க்கவும்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">Steps to Add a Dropdown List</h2>
+            <ol class="list-decimal pl-6 space-y-2">
+              <li>Select the cells where you want the dropdown menu to appear (e.g., <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">C2:C50</code>).</li>
+              <li>Go to the Ribbon and click <strong>Data &gt; Data Validation</strong>.</li>
+              <li>Under <em>Allow</em>, select <strong>List</strong>.</li>
+              <li>In the <em>Source</em> box, either select a cell range (like <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">=$G$2:$G$6</code>) or type comma-separated options: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">Paid, Pending, Cancelled</code>.</li>
+              <li>Click <strong>OK</strong>.</li>
+            </ol>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">Dropdown List එකක් සාදන පියවර</h2>
+            <ol class="list-decimal pl-6 space-y-2">
+              <li>Dropdown List එක අවශ්‍ය Cells පරාසය තෝරන්න (උදා: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">C2:C50</code>).</li>
+              <li>ඉහළ Menu එකේ <strong>Data &gt; Data Validation</strong> වෙත යන්න.</li>
+              <li><em>Allow</em> යටතේ <strong>List</strong> යන්න තෝරන්න.</li>
+              <li><em>Source</em> කොටුවේ අදාළ List එක ඇති Cells පරාසය (උදා: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">=$G$2:$G$6</code>) හෝ වචන කොමා (,) දමා ටයිප් කරන්න: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">Paid, Pending, Cancelled</code>.</li>
+              <li><strong>OK</strong> Click කරන්න.</li>
+            </ol>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">Dropdown List உருவாக்கும் படிகள்</h2>
+            <ol class="list-decimal pl-6 space-y-2">
+              <li>Dropdown List தேவைப்படும் Cells-ஐத் தேர்ந்தெடுக்கவும் (எ.கா: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">C2:C50</code>).</li>
+              <li>மேலே உள்ள Menu-வில் <strong>Data &gt; Data Validation</strong> என்பதைக் கிளிக் செய்யவும்.</li>
+              <li><em>Allow</em> என்பதன் கீழ் <strong>List</strong> என்பதைத் தேர்ந்தெடுக்கவும்.</li>
+              <li><em>Source</em> பெட்டியில் விருப்பங்களை கமா (,) இட்டு உள்ளிடவும்: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">Paid, Pending, Cancelled</code>.</li>
+              <li><strong>OK</strong> அழுத்தவும்.</li>
+            </ol>
+          `
+        }
+      },
+
+      // --- NEW ARTICLE 4 ---
+      {
+        id: "text-functions-left-right-mid-textsplit",
+        htmlFile: "articles/text-functions.html",
+        category: "basics",
+        level: "Beginner",
+        readTime: "6 min",
+        keywords: "LEFT RIGHT MID TEXTSPLIT CONCATENATE XLOOKUP extract text",
+        title: {
+          en: "Extract & Split Text with LEFT, RIGHT, MID & TEXTSPLIT",
+          si: "LEFT, RIGHT, MID සහ TEXTSPLIT මගින් නම් සහ Codes වෙන් කර ගනිමු",
+          ta: "LEFT, RIGHT, MID & TEXTSPLIT மூலம் பெயர்கள் மற்றும் Codes பிரிப்பது எப்படி?"
+        },
+        summary: {
+          en: "Separate First Name and Last Name, extract Invoice IDs, or combine text columns cleanly using modern Excel text formulas.",
+          si: "සම්පූර්ණ නමකින් First Name සහ Last Name වෙන් කිරීම සහ Invoice Codes වලින් අවශ්‍ය කොටස් ලබා ගන්නා ආකාරය.",
+          ta: "முழுப் பெயரிலிருந்து First Name மற்றும் Last Name பிரித்தல் மற்றும் Invoice Codes-லிருந்து தேவையான பகுதிகளை எடுக்கும் முறை."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">1. Extract Characters with LEFT & RIGHT</h2>
+            <p>Suppose Cell <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">A2</code> contains <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">"INV-2026-089"</code>:</p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><code class="font-mono font-bold text-excel-700">=LEFT(A2, 3)</code> returns <strong>"INV"</strong></li>
+              <li><code class="font-mono font-bold text-excel-700">=RIGHT(A2, 3)</code> returns <strong>"089"</strong></li>
+              <li><code class="font-mono font-bold text-excel-700">=MID(A2, 5, 4)</code> returns <strong>"2026"</strong></li>
+            </ul>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. Modern TEXTSPLIT Function (Excel 365)</h2>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=TEXTSPLIT(A2, " ")</span>
+              <button onclick="copyText('=TEXTSPLIT(A2, &quot; &quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">1. LEFT, RIGHT සහ MID භාවිතය</h2>
+            <p><code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">A2</code> Cell එකේ <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">"INV-2026-089"</code> ලෙස තිබේ නම්:</p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><code class="font-mono font-bold text-excel-700">=LEFT(A2, 3)</code> මගින් <strong>"INV"</strong> ලැබේ</li>
+              <li><code class="font-mono font-bold text-excel-700">=RIGHT(A2, 3)</code> මගින් <strong>"089"</strong> ලැබේ</li>
+              <li><code class="font-mono font-bold text-excel-700">=MID(A2, 5, 4)</code> මගින් <strong>"2026"</strong> ලැබේ</li>
+            </ul>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. TEXTSPLIT මගින් වචන වෙන් කිරීම (Excel 365)</h2>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=TEXTSPLIT(A2, " ")</span>
+              <button onclick="copyText('=TEXTSPLIT(A2, &quot; &quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">1. LEFT, RIGHT மற்றும் MID பயன்பாடு</h2>
+            <p><code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">A2</code> Cell-ல் <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">"INV-2026-089"</code> இருந்தால்:</p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><code class="font-mono font-bold text-excel-700">=LEFT(A2, 3)</code> என்பது <strong>"INV"</strong> தரும்</li>
+              <li><code class="font-mono font-bold text-excel-700">=RIGHT(A2, 3)</code> என்பது <strong>"089"</strong> தரும்</li>
+              <li><code class="font-mono font-bold text-excel-700">=MID(A2, 5, 4)</code> என்பது <strong>"2026"</strong> தரும்</li>
+            </ul>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. TEXTSPLIT மூலம் சொற்களைப் பிரித்தல்</h2>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=TEXTSPLIT(A2, " ")</span>
+              <button onclick="copyText('=TEXTSPLIT(A2, &quot; &quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `
+        }
+      },
+
+      // --- NEW ARTICLE 5 ---
+      {
+        id: "date-time-formulas-guide",
+        htmlFile: "articles/date-time-formulas.html",
+        category: "formulas",
+        level: "Intermediate",
+        readTime: "6 min",
+        keywords: "TODAY NOW DATEDIF EOMONTH NETWORKDAYS age tenure working days",
+        title: {
+          en: "Essential Date & Time Formulas: DATEDIF, EOMONTH & NETWORKDAYS",
+          si: "දින ගණනය කිරීම්: DATEDIF, EOMONTH සහ NETWORKDAYS නිවැරදිව භාවිතා කරමු",
+          ta: "தேதி கணக்கீடுகள்: DATEDIF, EOMONTH & NETWORKDAYS பயன்படுத்துவது எப்படி?"
+        },
+        summary: {
+          en: "Calculate employee age, contract expiry dates, end-of-month billing dates, and business working days excluding weekends.",
+          si: "සේවකයින්ගේ වයස, මාසයේ අවසාන දිනය සහ සති අන්ත නිවාඩු හැර වැඩ කරන දින ගණන සොයන ආකාරය ඉගෙන ගන්න.",
+          ta: "ஊழியர்களின் வயது, மாத இறுதி தேதி மற்றும் வார இறுதி நாட்களைத் தவிர்த்து வேலை நாட்களைக் கணக்கிடுங்கள்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">1. Calculate Exact Age or Tenure with DATEDIF</h2>
+            <p>Find complete years between a Start Date in <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">A2</code> and today:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=DATEDIF(A2, TODAY(), "Y")</span>
+              <button onclick="copyText('=DATEDIF(A2, TODAY(), &quot;Y&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy</button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. Count Working Days with NETWORKDAYS</h2>
+            <p>Automatically excludes Saturdays and Sundays between two dates:</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm flex items-center justify-between gap-2">
+              <span>=NETWORKDAYS(A2, B2)</span>
+              <button onclick="copyText('=NETWORKDAYS(A2, B2)')" class="px-3 py-1 rounded-lg bg-white/10 text-white font-sans text-xs">Copy</button>
+            </div>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">1. DATEDIF මගින් වයස හෝ සේවා කාලය සෙවීම</h2>
+            <p><code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">A2</code> Cell එකේ ඇති උපන් දිනයේ සිට අද දක්වා සම්පූර්ණ අවුරුදු ගණන සෙවීමට:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=DATEDIF(A2, TODAY(), "Y")</span>
+              <button onclick="copyText('=DATEDIF(A2, TODAY(), &quot;Y&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy</button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. NETWORKDAYS මගින් වැඩ කරන දින ගණනය</h2>
+            <p>දින දෙකක් අතර සෙනසුරාදා සහ ඉරිදා හැර වැඩ කරන දින ගණන ලබා ගැනීමට:</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm flex items-center justify-between gap-2">
+              <span>=NETWORKDAYS(A2, B2)</span>
+              <button onclick="copyText('=NETWORKDAYS(A2, B2)')" class="px-3 py-1 rounded-lg bg-white/10 text-white font-sans text-xs">Copy</button>
+            </div>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">1. DATEDIF மூலம் வயது அல்லது பணிக்காலம் கணக்கிடுதல்</h2>
+            <p><code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">A2</code> Cell-ல் உள்ள பிறந்த தேதியிலிருந்து இன்று வரை முழு ஆண்டுகளைக் கண்டறிய:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=DATEDIF(A2, TODAY(), "Y")</span>
+              <button onclick="copyText('=DATEDIF(A2, TODAY(), &quot;Y&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy</button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. NETWORKDAYS மூலம் வேலை நாட்கள் கணக்கிடுதல்</h2>
+            <p>இரண்டு தேதிகளுக்கு இடையே சனி மற்றும் ஞாயிறு தவிர்த்து வேலை நாட்களைக் கண்டறிய:</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm flex items-center justify-between gap-2">
+              <span>=NETWORKDAYS(A2, B2)</span>
+              <button onclick="copyText('=NETWORKDAYS(A2, B2)')" class="px-3 py-1 rounded-lg bg-white/10 text-white font-sans text-xs">Copy</button>
+            </div>
+          `
+        }
+      },
+
+      // --- NEW ARTICLE 6 ---
+      {
+        id: "xlookup-multiple-criteria",
+        htmlFile: "articles/xlookup-multi-criteria.html",
+        category: "formulas",
+        level: "Advanced",
+        readTime: "6 min",
+        keywords: "XLOOKUP multiple criteria ampersand lookup two columns",
+        title: {
+          en: "Advanced XLOOKUP: Look Up Data Using Multiple Criteria",
+          si: "Advanced XLOOKUP: කොන්දේසි කිහිපයක් යටතේ Data සොයන රහස් ක්‍රමය",
+          ta: "Advanced XLOOKUP: பல நிபந்தனைகளின் அடிப்படையில் Data தேடும் முறை"
+        },
+        summary: {
+          en: "Need to find a price based on both Product Name AND Size? Learn the & concatenation trick inside XLOOKUP.",
+          si: "Product නම සහ Size යන කරුණු දෙකම ගැලපෙන අගය සෙවීමට XLOOKUP ඇතුළත & ලකුණ භාවිතා කරන ආකාරය.",
+          ta: "Product பெயர் மற்றும் Size ஆகிய இரண்டும் பொருந்தும் விலையைக் கண்டறிய XLOOKUP-ல் & குறியீட்டைப் பயன்படுத்தவும்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">Join Lookup Values with the &amp; Operator</h2>
+            <p>Instead of creating helper columns, join your criteria directly inside <strong>XLOOKUP</strong> using <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">&amp;</code>:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=XLOOKUP(F2&amp;G2, A2:A50&amp;B2:B50, C2:C50, "Not Found")</span>
+              <button onclick="copyText('=XLOOKUP(F2&amp;G2, A2:A50&amp;B2:B50, C2:C50, &quot;Not Found&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">Here, <code class="font-mono">F2</code> is the Product Name, <code class="font-mono">G2</code> is the Size, and <code class="font-mono">C2:C50</code> holds the Price.</p>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">&amp; ලකුණ භාවිතා කර Columns දෙකක් එකට පරීක්ෂා කිරීම</h2>
+            <p>අමතර Helper Columns සාදන්නේ නැතුව, <strong>XLOOKUP</strong> ඇතුළත <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">&amp;</code> ලකුණ යොදා කොන්දේසි දෙකක් එකවර සෙවිය හැක:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=XLOOKUP(F2&amp;G2, A2:A50&amp;B2:B50, C2:C50, "Not Found")</span>
+              <button onclick="copyText('=XLOOKUP(F2&amp;G2, A2:A50&amp;B2:B50, C2:C50, &quot;Not Found&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">මෙහි <code class="font-mono">F2</code> යනු Product නම වන අතර <code class="font-mono">G2</code> යනු Size එකයි.</p>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">&amp; குறியீட்டைப் பயன்படுத்தி இரு Columns-ஐ இணைத்துத் தேடுதல்</h2>
+            <p>கூடுதல் Helper Columns உருவாக்காமல், <strong>XLOOKUP</strong> உள்ளேயே <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">&amp;</code> பயன்படுத்தி இரண்டு நிபந்தனைகளைச் சரிபார்க்கலாம்:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=XLOOKUP(F2&amp;G2, A2:A50&amp;B2:B50, C2:C50, "Not Found")</span>
+              <button onclick="copyText('=XLOOKUP(F2&amp;G2, A2:A50&amp;B2:B50, C2:C50, &quot;Not Found&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `
+        }
+      },
+
+      // --- NEW ARTICLE 7 ---
+      {
+        id: "pivot-charts-visual-dashboards",
+        htmlFile: "articles/pivot-charts.html",
+        category: "pivots",
+        level: "Intermediate",
+        readTime: "7 min",
+        keywords: "Pivot Chart Dashboard Slicer Report Connections visual",
+        title: {
+          en: "Turn Pivot Tables into Dynamic Visual Charts & Dashboards",
+          si: "Pivot Tables භාවිතා කර Dynamic Charts සහ Dashboards සාදන ආකාරය",
+          ta: "Pivot Tables மூலம் Dynamic Charts & Dashboards உருவாக்குவது எப்படி?"
+        },
+        summary: {
+          en: "Connect interactive Pivot Charts to Slicers so your charts update automatically whenever you click a filter button.",
+          si: "Slicers සමඟ Pivot Charts සම්බන්ධ කර, බොත්තමක් Click කළ සැණින් වෙනස් වන Executive Dashboard එකක් සාදමු.",
+          ta: "Slicers உடன் Pivot Charts-ஐ இணைத்து, ஒரு பொத்தானை அழுத்தியவுடன் மாறும் Dashboard-ஐ உருவாக்குங்கள்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">Creating a Linked Pivot Chart</h2>
+            <ol class="list-decimal pl-6 space-y-2">
+              <li>Click anywhere inside your existing <strong>PivotTable</strong>.</li>
+              <li>Go to <strong>PivotTable Analyze &gt; PivotChart</strong>.</li>
+              <li>Select a <strong>Clustered Column</strong> or <strong>Line Chart</strong> and click <strong>OK</strong>.</li>
+              <li>Right-click any Slicer and choose <strong>Report Connections</strong> to link one Slicer to multiple Pivot Charts at once!</li>
+            </ol>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">Pivot Chart එකක් සාදා Slicer එකකට සම්බන්ධ කිරීම</h2>
+            <ol class="list-decimal pl-6 space-y-2">
+              <li>ඔබ සෑදූ <strong>PivotTable</strong> එක ඇතුළත ඕනෑම තැනක් Click කරන්න.</li>
+              <li>ඉහළ Menu එකේ <strong>PivotTable Analyze &gt; PivotChart</strong> තෝරන්න.</li>
+              <li><strong>Clustered Column</strong> හෝ <strong>Line Chart</strong> එකක් තෝරා <strong>OK</strong> ඔබන්න.</li>
+              <li>Slicer එක මත Right-click කර <strong>Report Connections</strong> තේරීමෙන් Charts කිහිපයක් එකවර පාලනය කළ හැක!</li>
+            </ol>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">Pivot Chart உருவாக்கி Slicer உடன் இணைத்தல்</h2>
+            <ol class="list-decimal pl-6 space-y-2">
+              <li>உங்கள் <strong>PivotTable</strong> உள்ளே எங்காவது Click செய்யவும்.</li>
+              <li><strong>PivotTable Analyze &gt; PivotChart</strong> என்பதைத் தேர்ந்தெடுக்கவும்.</li>
+              <li><strong>Clustered Column</strong> அல்லது <strong>Line Chart</strong> தேர்ந்தெடுத்து <strong>OK</strong> அழுத்தவும்.</li>
+              <li>Slicer மீது Right-click செய்து <strong>Report Connections</strong> மூலம் பல Charts-ஐ ஒரே நேரத்தில் கட்டுப்படுத்தலாம்!</li>
+            </ol>
+          `
+        }
+      },
+
+      // --- NEW ARTICLE 8 ---
+      {
+        id: "freeze-panes-print-setup",
+        htmlFile: "articles/freeze-panes-print.html",
+        category: "basics",
+        level: "Beginner",
+        readTime: "4 min",
+        keywords: "Freeze Panes Print Titles Fit Sheet on One Page Page Layout",
+        title: {
+          en: "Freeze Panes & Print Setup: Fit Wide Tables onto One Page",
+          si: "Freeze Panes සහ Print Setup: විශාල වගු A4 පිටුවකට නිවැරදිව Print කරමු",
+          ta: "Freeze Panes & Print Setup: பெரிய அட்டவணைகளை ஒரே பக்கத்தில் Print செய்வது எப்படி?"
+        },
+        summary: {
+          en: "Keep table headers visible while scrolling down thousands of rows, and stop columns from splitting across multiple printed pages.",
+          si: "පහළට Scroll කරද්දී Header Row එක නොපෙනී යාම වැළැක්වීම සහ Print කරද්දී Columns කැඩී යාම නවත්වන ආකාරය.",
+          ta: "கீழே Scroll செய்யும்போது Header மறைவதைத் தடுக்கவும், Print செய்யும்போது Columns பிரிவதைச் சரிசெய்யவும்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">1. Lock Headers with Freeze Panes</h2>
+            <p>To keep Row 1 visible while scrolling, go to <strong>View &gt; Freeze Panes &gt; Freeze Top Row</strong>.</p>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. Prevent Cut-Off Columns When Printing</h2>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>Press <strong>Ctrl + P</strong> to open Print Preview.</li>
+              <li>Change Orientation from Portrait to <strong>Landscape Orientation</strong>.</li>
+              <li>Click the Scaling dropdown at the bottom and choose <strong>Fit All Columns on One Page</strong>.</li>
+            </ul>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">1. Freeze Panes මගින් Header එක Lock කිරීම</h2>
+            <p>පහළට Scroll කරන විට පළමු Row එක ස්ථාවරව තබා ගැනීමට <strong>View &gt; Freeze Panes &gt; Freeze Top Row</strong> Click කරන්න.</p>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. Print කරද්දී Columns කැඩී යාම වැළැක්වීම</h2>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><strong>Ctrl + P</strong> ඔබා Print Preview වෙත යන්න.</li>
+              <li>Orientation යන්න <strong>Landscape Orientation</strong> ලෙස වෙනස් කරන්න.</li>
+              <li>පහළ ඇති Scaling මෙනුවෙන් <strong>Fit All Columns on One Page</strong> තෝරන්න.</li>
+            </ul>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">1. Freeze Panes மூலம் Header-ஐ நிலைநிறுத்துதல்</h2>
+            <p>கீழே Scroll செய்யும்போது முதல் Row நிலையாக இருக்க <strong>View &gt; Freeze Panes &gt; Freeze Top Row</strong> கிளிக் செய்யவும்.</p>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. Print செய்யும்போது Columns பிரிவதைத் தடுத்தல்</h2>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><strong>Ctrl + P</strong> அழுத்தி Print Preview செல்லவும்.</li>
+              <li>Orientation என்பதை <strong>Landscape Orientation</strong> ஆக மாற்றவும்.</li>
+              <li>கீழே உள்ள Scaling மெனுவில் <strong>Fit All Columns on One Page</strong> என்பதைத் தேர்ந்தெடுக்கவும்.</li>
+            </ul>
+          `
+        }
+      },
+
+      // --- NEW ARTICLE 9 ---
+      {
+        id: "fix-excel-errors-iferror",
+        htmlFile: "articles/fix-excel-errors.html",
+        category: "analysis",
+        level: "Intermediate",
+        readTime: "5 min",
+        keywords: "IFERROR #N/A #VALUE! #REF! #DIV/0! formula errors troubleshooting",
+        title: {
+          en: "How to Fix #N/A, #VALUE!, #DIV/0! & #REF! Errors Using IFERROR",
+          si: "Excel වල එන #N/A, #VALUE!, #DIV/0! සහ #REF! Errors නිවැරදි කරගන්නා ආකාරය",
+          ta: "Excel-ல் வரும் #N/A, #VALUE!, #DIV/0! & #REF! Errors சரிசெய்வது எப்படி?"
+        },
+        summary: {
+          en: "Understand what each Excel error code means and wrap formulas in IFERROR so your reports always look clean and professional.",
+          si: "Excel Formula Errors ඇතිවීමට හේතු හඳුනාගෙන IFERROR භාවිතා කර ඔබේ Report එක පිරිසිදුව තබා ගන්නා ආකාරය.",
+          ta: "Excel Error குறியீடுகளின் அர்த்தத்தைப் புரிந்துகொண்டு IFERROR மூலம் உங்கள் அறிக்கையைச் சுத்தமாக வைத்திருங்கள்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">Common Excel Errors Explained</h2>
+            <ul class="list-disc pl-6 space-y-1.5">
+              <li><strong>#N/A:</strong> Lookup value was not found in your table.</li>
+              <li><strong>#DIV/0!:</strong> A formula is trying to divide a number by zero or an empty cell.</li>
+              <li><strong>#VALUE!:</strong> Text is mixed into a mathematical calculation.</li>
+              <li><strong>#REF!:</strong> A cell referenced by the formula was deleted.</li>
+            </ul>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">Clean Reports with IFERROR</h2>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=IFERROR(A2/B2, 0)</span>
+              <button onclick="copyText('=IFERROR(A2/B2, 0)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">ප්‍රධාන Excel Errors හඳුනා ගනිමු</h2>
+            <ul class="list-disc pl-6 space-y-1.5">
+              <li><strong>#N/A:</strong> VLOOKUP හෝ MATCH මගින් සොයන අගය Table එකේ නොමැති විට පෙන්වයි.</li>
+              <li><strong>#DIV/0!:</strong> සංඛ්‍යාවක් බිංදුවෙන් (0) හෝ හිස් Cell එකකින් බෙදීමට යාමේදී ඇතිවේ.</li>
+              <li><strong>#VALUE!:</strong> ගණිතමය Formula එකකට අකුරු (Text) මිශ්‍ර වූ විට පෙන්වයි.</li>
+              <li><strong>#REF!:</strong> Formula එකට සම්බන්ධ කර තිබූ Row හෝ Column එකක් Delete කළ විට ඇතිවේ.</li>
+            </ul>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">IFERROR භාවිතය</h2>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=IFERROR(A2/B2, 0)</span>
+              <button onclick="copyText('=IFERROR(A2/B2, 0)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">முக்கிய Excel Errors விளக்கம்</h2>
+            <ul class="list-disc pl-6 space-y-1.5">
+              <li><strong>#N/A:</strong> தேடும் மதிப்பு Table-ல் கிடைக்காதபோது தோன்றும்.</li>
+              <li><strong>#DIV/0!:</strong> ஒரு எண்ணை பூஜ்ஜியத்தால் (0) வகுக்க முயலும்போது ஏற்படும்.</li>
+              <li><strong>#VALUE!:</strong> கணித Formula-வில் எழுத்துக்கள் (Text) கலந்திருக்கும்போது தோன்றும்.</li>
+              <li><strong>#REF!:</strong> Formula பயன்படுத்திய Cell அல்லது Column நீக்கப்பட்டால் ஏற்படும்.</li>
+            </ul>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">IFERROR பயன்பாடு</h2>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=IFERROR(A2/B2, 0)</span>
+              <button onclick="copyText('=IFERROR(A2/B2, 0)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `
+        }
+      },
+
+      // --- NEW ARTICLE 10 ---
+      {
+        id: "paste-special-flash-fill-tricks",
+        htmlFile: "articles/paste-special-tricks.html",
+        category: "shortcuts",
+        level: "Intermediate",
+        readTime: "5 min",
+        keywords: "Paste Special Values Transpose Multiply Flash Fill Ctrl+E",
+        title: {
+          en: "Paste Special & Flash Fill Tricks Every Office Worker Needs",
+          si: "Paste Special සහ Flash Fill මගින් වැඩ වේගවත් කරන රහස් ක්‍රම",
+          ta: "Paste Special & Flash Fill மூலம் வேலையை விரைவுபடுத்தும் தந்திரங்கள்"
+        },
+        summary: {
+          en: "Convert formulas to static values, flip rows into columns with Transpose, and bulk-update prices in seconds using Paste Special.",
+          si: "Formulas ඉවත් කර Values පමණක් Paste කිරීම, Rows සහ Columns මාරු කිරීම (Transpose) සහ මිල ගණන් එකවර වැඩි කිරීම.",
+          ta: "Formulas-ஐ நீக்கி Values மட்டும் Paste செய்தல், Rows மற்றும் Columns மாற்றுதல் (Transpose) ஆகியவற்றைக் கற்றுக்கொள்ளுங்கள்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">Top 3 Paste Special Shortcuts (Ctrl + Alt + V)</h2>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><strong>Paste Values (V):</strong> Replaces formulas with their calculated static numbers so values don't change when copied.</li>
+              <li><strong>Transpose (E):</strong> Flips horizontal row headers into a vertical column (and vice versa).</li>
+              <li><strong>Multiply / Add:</strong> Copy a cell containing <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">1.10</code>, select a price column, open <strong>Paste Special &gt; Multiply</strong> to increase all prices by 10% instantly!</li>
+            </ul>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">වැදගත්ම Paste Special ක්‍රම 3ක් (Ctrl + Alt + V)</h2>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><strong>Paste Values (V):</strong> Formula එක ඉවත් කර එහි පිළිතුර (Value එක) පමණක් වෙනත් තැනකට Copy කර ගැනීමට.</li>
+              <li><strong>Transpose (E):</strong> තිරස් අතට (Row) ඇති Data පේළියක් සිරස් අතට (Column) හැරවීමට.</li>
+              <li><strong>Multiply / Add:</strong> <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">1.10</code> ලෙස ටයිප් කළ Cell එකක් Copy කර, මිල ගණන් ඇති Column එක තෝරා <strong>Paste Special &gt; Multiply</strong> දීමෙන් සියලුම මිල ගණන් 10% කින් එකවර වැඩි කළ හැක!</li>
+            </ul>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">முக்கிய 3 Paste Special முறைகள் (Ctrl + Alt + V)</h2>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><strong>Paste Values (V):</strong> Formula-வை நீக்கி அதன் மதிப்பை (Value) மட்டும் Paste செய்ய உதவும்.</li>
+              <li><strong>Transpose (E):</strong> கிடைமட்டமாக (Row) உள்ள Data-வை செங்குத்தாக (Column) மாற்ற உதவும்.</li>
+              <li><strong>Multiply / Add:</strong> <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">1.10</code> உள்ள Cell-ஐ Copy செய்து, விலை பட்டியலைத் தேர்ந்தெடுத்து <strong>Paste Special &gt; Multiply</strong> கொடுத்தால் அனைத்து விலைகளும் 10% உயரும்!</li>
+            </ul>
+          `
+        }
+      },
+
+      // --- ORIGINAL 6 ARTICLES ---
       {
         id: "vlookup-vs-xlookup",
         htmlFile: "articles/vlookup-vs-xlookup.html",
@@ -826,7 +1379,6 @@
 
     function setLanguage(lang) {
       currentLang = lang;
-      // Update active button styling
       ['en', 'si', 'ta'].forEach((code) => {
         const btn = document.getElementById(`lang-btn-${code}`);
         if (code === lang) {
@@ -837,8 +1389,8 @@
       });
 
       renderUI();
+      runFormulaSimulator();
 
-      // If currently viewing an article, re-render it in the newly selected language
       if (activeArticleId) {
         openArticle(activeArticleId);
       }
@@ -970,7 +1522,6 @@
         return `
           <article class="group bg-white rounded-3xl border border-slate-200 hover:border-excel-500 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden">
             <div class="p-6">
-              <!-- Top Metadata Row -->
               <div class="flex items-center justify-between gap-2 mb-3.5">
                 <span class="px-3 py-1 rounded-full bg-excel-50 text-excel-700 text-xs font-bold">
                   ${t.categories[article.category]}
@@ -980,18 +1531,15 @@
                 </span>
               </div>
 
-              <!-- Card Title -->
               <h3 class="text-lg font-bold text-slate-900 group-hover:text-excel-700 transition leading-snug mb-2.5">
                 ${article.title[currentLang]}
               </h3>
 
-              <!-- Card Summary -->
               <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
                 ${article.summary[currentLang]}
               </p>
             </div>
 
-            <!-- Card Footer -->
             <div class="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 text-xs font-medium text-slate-500">
                 <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1018,8 +1566,6 @@
 
     // =========================================================================
     // 7. MODULAR EXTERNAL HTML LOADER + FALLBACK READER
-    // Attempts to fetch the separate `.html` document first (e.g., articles/vlookup-vs-xlookup.html).
-    // If running locally or if the file isn't created yet, seamlessly uses built-in content.
     // =========================================================================
     async function openArticle(articleId) {
       const article = ARTICLES_REGISTRY.find((a) => a.id === articleId);
@@ -1028,12 +1574,10 @@
       activeArticleId = articleId;
       const t = UI_STRINGS[currentLang];
 
-      // Switch Views
       document.getElementById('home-view').classList.add('hidden');
       document.getElementById('article-view').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      // Populate Header Metadata
       document.getElementById('reader-category').textContent = t.categories[article.category];
       document.getElementById('reader-level').textContent = t.levels[article.level];
       document.getElementById('reader-time').textContent = `• ${article.readTime}`;
@@ -1043,7 +1587,6 @@
       const readerBody = document.getElementById('reader-body');
       readerBody.innerHTML = `<div class="py-8 text-center text-sm text-slate-400">Loading tutorial document...</div>`;
 
-      // Try loading external separate HTML file if hosted on HTTP/HTTPS
       try {
         if (window.location.protocol.startsWith('http')) {
           const response = await fetch(article.htmlFile);
@@ -1062,7 +1605,6 @@
         // Fallback silently to built-in article HTML content
       }
 
-      // Render built-in trilingual HTML content
       readerBody.innerHTML = article.content[currentLang] || article.content.en;
     }
 
@@ -1146,7 +1688,7 @@
     }
 
     // =========================================================================
-    // 9. CLIPBOARD & TOAST UTILITIES (Using execCommand fallback, no alert())
+    // 9. CLIPBOARD & TOAST UTILITIES
     // =========================================================================
     function copyText(text) {
       const textarea = document.createElement('textarea');

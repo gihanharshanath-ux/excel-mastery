@@ -1,0 +1,30 @@
+<!-- articles/named-ranges-auditing.html -->
+<div data-lang="en">
+<h2 class="text-xl font-bold text-slate-900">Write Human-Readable Formulas</h2>
+  <p>Instead of writing <code>=SUM(D2:D500)*$H$1</code>, name <code>D2:D500</code> as <strong>Total_Sales</strong> and <code>H1</code> as <strong>Tax_Rate</strong>.</p>
+  <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 mt-4 flex items-center justify-between gap-2">
+    <span>=SUM(Total_Sales) * Tax_Rate</span>
+    <button onclick="copyText('=SUM(Total_Sales) * Tax_Rate')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+  </div>
+  <p class="mt-4">Use <strong>Formulas &rarr; Trace Precedents</strong> to draw blue arrows showing which cells feed into your active formula.</p>
+</div>
+
+<div data-lang="si">
+<h2 class="text-xl font-bold text-slate-900">පහසුවෙන් කියවිය හැකි Formulas ලියමු</h2>
+  <p><code>=SUM(D2:D500)*$H$1</code> ලෙස ලිවීම වෙනුවට, <code>D2:D500</code> සඳහා <strong>Total_Sales</strong> ලෙසත්, <code>H1</code> සඳහා <strong>Tax_Rate</strong> ලෙසත් නම් ලබා දිය හැක.</p>
+  <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 mt-4 flex items-center justify-between gap-2">
+    <span>=SUM(Total_Sales) * Tax_Rate</span>
+    <button onclick="copyText('=SUM(Total_Sales) * Tax_Rate')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+  </div>
+  <p class="mt-4">Formula එකකට දත්ත ලැබෙන Cells හඳුනා ගැනීමට <strong>Formulas &rarr; Trace Precedents</strong> භාවිතා කරන්න.</p>
+</div>
+
+<div data-lang="ta">
+<h2 class="text-xl font-bold text-slate-900">எளிதாகப் புரியக்கூடிய Formulas எழுதுங்கள்</h2>
+  <p><code>=SUM(D2:D500)*$H$1</code> என எழுதுவதற்குப் பதிலாக, <code>D2:D500</code>-க்கு <strong>Total_Sales</strong> என்றும் <code>H1</code>-க்கு <strong>Tax_Rate</strong> என்றும் பெயரிடலாம்.</p>
+  <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 mt-4 flex items-center justify-between gap-2">
+    <span>=SUM(Total_Sales) * Tax_Rate</span>
+    <button onclick="copyText('=SUM(Total_Sales) * Tax_Rate')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+  </div>
+  <p class="mt-4">Formula-வுக்கு எந்த Cells-லிருந்து தரவு வருகிறது என்பதை அறிய <strong>Formulas &rarr; Trace Precedents</strong> பயன்படுத்தவும்.</p>
+</div>

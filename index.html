@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExcelMastery | Modern Excel Tutorials (EN / සිංහල / தமிழ்)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Noto Sans Sinhala, Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            excel: {
+              50: '#eefbf3',
+              100: '#d6f5e3',
+              200: '#b0eacc',
+              500: '#18a358',
+              600: '#107C41', // Signature Excel Emerald
+              700: '#0d6334',
+              800: '#0b4f2a',
+              900: '#083d20',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Sinhala', 'Noto Sans Tamil', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .excel-grid-pattern {
+      background-image: linear-gradient(to right, rgba(16, 124, 65, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(16, 124, 65, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-excel-100 selection:text-excel-800">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button onclick="showHomeView()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-excel-600 text-white flex items-center justify-center shadow-sm group-hover:bg-excel-700 transition">
+          <!-- Excel-style Grid Icon -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900">Excel<span class="text-excel-600">Mastery</span></span>
+          <span id="nav-subtitle" class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">Step-by-Step Tutorials</span>
+        </div>
+      </button>
+
+      <!-- Right Controls: Trilingual Language Switcher -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Language Switcher">
+          <button onclick="setLanguage('en')" id="lang-btn-en" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-excel-700 shadow-sm">
+            English
+          </button>
+          <button onclick="setLanguage('si')" id="lang-btn-si" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+            සිංහල
+          </button>
+          <button onclick="setLanguage('ta')" id="lang-btn-ta" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+            தமிழ்
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN HOME VIEW -->
+  <main id="home-view" class="flex-1">
+    <!-- Hero Section -->
+    <section class="excel-grid-pattern border-b border-slate-200 bg-gradient-to-b from-white to-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="max-w-3xl mx-auto text-center">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-excel-50 border border-excel-200 text-excel-700 text-xs font-semibold mb-4">
+            <span class="w-2 h-2 rounded-full bg-excel-600 animate-pulse"></span>
+            <span id="hero-badge">Microsoft Excel & Google Sheets Guides</span>
+          </div>
+          <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+            Master <span class="text-excel-600">Excel</span> Formulas, Pivot Tables & Data Analysis
+          </h1>
+          <p id="hero-desc" class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+            Practical, easy-to-follow tutorials with real-world examples. Essential Excel keywords remain in English so you can work confidently in any office environment.
+          </p>
+
+          <!-- Live Search Bar -->
+          <div class="relative max-w-xl mx-auto">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" />
+                <path stroke-linecap="round" d="m21 21-4.3-4.3" />
+              </svg>
+            </div>
+            <input
+              type="text"
+              id="search-input"
+              oninput="handleSearch()"
+              placeholder="Search tutorials, e.g., VLOOKUP, Pivot Table, SUMIFS, Shortcuts..."
+              class="w-full pl-11 pr-20 py-3.5 rounded-2xl bg-white border border-slate-300 text-slate-900 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-excel-600 focus:border-excel-600 text-sm sm:text-base transition"
+            />
+            <button
+              id="clear-search-btn"
+              onclick="clearSearch()"
+              class="hidden absolute inset-y-2 right-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Tabs & Tutorial Cards Container -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <!-- Filter Bar Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <!-- Scrollable Category Pills -->
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Article Count Indicator -->
+        <div class="text-xs sm:text-sm font-medium text-slate-500 shrink-0">
+          <span id="results-count">Showing 6 tutorials</span>
+        </div>
+      </div>
+
+      <!-- Tutorial Cards Grid -->
+      <div id="tutorials-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards injected dynamically via JS -->
+      </div>
+
+      <!-- Empty State if Search Returns Zero Results -->
+      <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200 shadow-sm">
+        <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <path stroke-linecap="round" d="m21 21-4.3-4.3" />
+          </svg>
+        </div>
+        <h3 id="empty-title" class="text-lg font-bold text-slate-800 mb-1">No matching tutorials found</h3>
+        <p id="empty-desc" class="text-sm text-slate-500 mb-4">Try searching for another Excel formula or reset your category filter.</p>
+        <button onclick="resetFilters()" id="empty-reset-btn" class="px-4 py-2 rounded-xl bg-excel-600 text-white text-sm font-semibold hover:bg-excel-700 transition">
+          Show All Tutorials
+        </button>
+      </div>
+
+      <!-- Interactive Mini Excel Formula Playground Section on Home Page -->
+      <div class="mt-14 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-excel-600 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-lg bg-white/20 font-mono text-xs font-bold">fx</span>
+            <h2 id="playground-title" class="font-bold text-base sm:text-lg">Interactive Excel Formula Playground</h2>
+          </div>
+          <span id="playground-badge" class="text-xs text-excel-100 font-medium">Live Cell Simulator</span>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Sample Spreadsheet Table -->
+          <div class="lg:col-span-7 overflow-x-auto">
+            <p id="playground-desc" class="text-sm text-slate-600 mb-3">
+              Test common Excel formulas on this sample Sales Workbook table right inside your browser:
+            </p>
+            <div class="rounded-2xl border border-slate-300 overflow-hidden shadow-xs">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm font-mono">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-600 border-b border-slate-300">
+                    <th class="p-2.5 border-r border-slate-300 w-10 text-center bg-slate-200/70">#</th>
+                    <th class="p-2.5 border-r border-slate-300">A (Product)</th>
+                    <th class="p-2.5 border-r border-slate-300">B (Region)</th>
+                    <th class="p-2.5 border-r border-slate-300 text-right">C (Sales $)</th>
+                    <th class="p-2.5 text-right">D (Target $)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr>
+                    <td class="p-2.5 border-r border-slate-300 text-center bg-slate-100 text-slate-500 font-semibold">2</td>
+                    <td class="p-2.5 border-r border-slate-200 font-sans font-medium">Laptop Pro</td>
+                    <td class="p-2.5 border-r border-slate-200 font-sans">Colombo</td>
+                    <td class="p-2.5 border-r border-slate-200 text-right text-excel-700 font-semibold">4500</td>
+                    <td class="p-2.5 text-right text-slate-600">4000</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 border-r border-slate-300 text-center bg-slate-100 text-slate-500 font-semibold">3</td>
+                    <td class="p-2.5 border-r border-slate-200 font-sans font-medium">Wireless Mouse</td>
+                    <td class="p-2.5 border-r border-slate-200 font-sans">Kandy</td>
+                    <td class="p-2.5 border-r border-slate-200 text-right text-excel-700 font-semibold">1200</td>
+                    <td class="p-2.5 text-right text-slate-600">1500</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 border-r border-slate-300 text-center bg-slate-100 text-slate-500 font-semibold">4</td>
+                    <td class="p-2.5 border-r border-slate-200 font-sans font-medium">4K Monitor</td>
+                    <td class="p-2.5 border-r border-slate-200 font-sans">Colombo</td>
+                    <td class="p-2.5 border-r border-slate-200 text-right text-excel-700 font-semibold">3200</td>
+                    <td class="p-2.5 text-right text-slate-600">3000</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 border-r border-slate-300 text-center bg-slate-100 text-slate-500 font-semibold">5</td>
+                    <td class="p-2.5 border-r border-slate-200 font-sans font-medium">Mechanical Keyboard</td>
+                    <td class="p-2.5 border-r border-slate-200 font-sans">Galle</td>
+                    <td class="p-2.5 border-r border-slate-200 text-right text-excel-700 font-semibold">1800</td>
+                    <td class="p-2.5 text-right text-slate-600">1800</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Formula Selector & Live Output -->
+          <div class="lg:col-span-5 bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col gap-4">
+            <div>
+              <label id="playground-select-label" for="formula-preset" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                Choose an Excel Formula to Test
+              </label>
+              <select id="formula-preset" onchange="runFormulaSimulator()" class="w-full p-3 rounded-xl bg-white border border-slate-300 font-mono text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-excel-600">
+                <option value="SUM">=SUM(C2:C5)</option>
+                <option value="AVERAGE">=AVERAGE(C2:C5)</option>
+                <option value="SUMIFS">=SUMIFS(C2:C5, B2:B5, "Colombo")</option>
+                <option value="IF">=IF(C2>=D2, "Target Achieved", "Below Target")</option>
+                <option value="XLOOKUP">=XLOOKUP("4K Monitor", A2:A5, C2:C5)</option>
+                <option value="COUNTIF">=COUNTIF(C2:C5, ">2000")</option>
+              </select>
+            </div>
+
+            <!-- Formula Bar Display -->
+            <div>
+              <span class="block text-xs font-semibold text-slate-500 mb-1">Formula Bar (<span class="font-mono">fx</span>):</span>
+              <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs sm:text-sm text-excel-700 font-semibold">
+                <span id="simulator-formula-text">=SUM(C2:C5)</span>
+                <button onclick="copyText(document.getElementById('simulator-formula-text').textContent)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-excel-50 text-slate-600 hover:text-excel-700 font-sans text-xs font-semibold transition">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <!-- Calculated Cell Result -->
+            <div class="bg-excel-50 border border-excel-200 rounded-xl p-4">
+              <div class="flex items-center justify-between mb-1">
+                <span id="simulator-result-label" class="text-xs font-bold uppercase tracking-wider text-excel-800">Cell Output Result</span>
+                <span class="text-xs font-mono text-excel-600">Cell F2</span>
+              </div>
+              <div id="simulator-output" class="text-2xl font-extrabold font-mono text-excel-700">10,700</div>
+              <p id="simulator-explanation" class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Adds all numeric values in range C2:C5 (4500 + 1200 + 3200 + 1800).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ARTICLE READER VIEW (Hidden by default, shown when a card is clicked) -->
+  <section id="article-view" class="hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <!-- Top Back Navigation -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <button onclick="showHomeView()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold shadow-xs transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span id="btn-back-label">Back to Tutorials</span>
+      </button>
+    </div>
+
+    <!-- Article Content Card -->
+    <article class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <!-- Article Header -->
+      <div class="p-6 sm:p-10 border-b border-slate-200 bg-gradient-to-br from-white to-excel-50/40">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span id="reader-category" class="px-3 py-1 rounded-full bg-excel-100 text-excel-800 text-xs font-bold">Formulas & Functions</span>
+          <span id="reader-level" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">Intermediate</span>
+          <span id="reader-time" class="text-xs font-medium text-slate-500 ml-1">• 5 min read</span>
+        </div>
+        <h1 id="reader-title" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight mb-3">
+          Tutorial Title
+        </h1>
+        <p id="reader-summary" class="text-base sm:text-lg text-slate-600 leading-relaxed">
+          Tutorial summary goes here.
+        </p>
+      </div>
+
+      <!-- Article Dynamic HTML Body (Loaded from separate HTML file OR built-in content) -->
+      <div id="reader-body" class="p-6 sm:p-10 space-y-6 text-slate-700 leading-relaxed text-base">
+        <!-- Injected dynamically -->
+      </div>
+    </article>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-excel-600"></span>
+        <span class="font-semibold text-slate-700">ExcelMastery Hub</span>
+        <span>— English • සිංහල • தமிழ்</span>
+      </div>
+      <p id="footer-note">Designed for fast learning with essential Excel keywords preserved in English.</p>
+    </div>
+  </footer>
+
+  <!-- Application Logic & Trilingual Content Store -->
+  <script>
+    // =========================================================================
+    // 1. TRILINGUAL UI TRANSLATIONS (Essential Excel Terms Preserved in English)
+    // =========================================================================
+    const UI_STRINGS = {
+      en: {
+        navSubtitle: "Step-by-Step Tutorials",
+        heroBadge: "Microsoft Excel & Google Sheets Guides",
+        heroTitle: 'Master <span class="text-excel-600">Excel</span> Formulas, Pivot Tables & Data Analysis',
+        heroDesc: "Practical, easy-to-follow tutorials with real-world examples. Essential Excel keywords remain in English so you can work confidently in any office environment.",
+        searchPlaceholder: "Search tutorials, e.g., VLOOKUP, Pivot Table, SUMIFS, Shortcuts...",
+        clearBtn: "Clear",
+        readTutorial: "Read Tutorial",
+        backToTutorials: "Back to Tutorials",
+        emptyTitle: "No matching tutorials found",
+        emptyDesc: "Try searching for another Excel formula or reset your category filter.",
+        emptyResetBtn: "Show All Tutorials",
+        playgroundTitle: "Interactive Excel Formula Playground",
+        playgroundBadge: "Live Cell Simulator",
+        playgroundDesc: "Test common Excel formulas on this sample Sales Workbook table right inside your browser:",
+        playgroundSelectLabel: "Choose an Excel Formula to Test",
+        simulatorResultLabel: "Cell Output Result",
+        footerNote: "Designed for fast learning with essential Excel keywords preserved in English.",
+        showingCount: (n) => `Showing ${n} tutorial${n === 1 ? '' : 's'}`,
+        categories: {
+          all: "All Tutorials",
+          basics: "Basics",
+          formulas: "Formulas & Functions",
+          pivots: "Pivot Tables",
+          analysis: "Data Analysis",
+          shortcuts: "Shortcuts & Tips"
+        },
+        levels: {
+          Beginner: "Beginner",
+          Intermediate: "Intermediate",
+          Advanced: "Advanced"
+        }
+      },
+      si: {
+        navSubtitle: "පියවරෙන් පියවර Excel පාඩම්",
+        heroBadge: "Microsoft Excel සහ Google Sheets මාර්ගෝපදේශ",
+        heroTitle: '<span class="text-excel-600">Excel</span> Formulas, Pivot Tables සහ Data Analysis පහසුවෙන් ඉගෙන ගන්න',
+        heroDesc: "ප්‍රායෝගික උදාහරණ සහිත සරල පාඩම් මාලාව. ඔබට ඕනෑම Office එකක පහසුවෙන් වැඩ කිරීමට හැකි වන පරිදි අත්‍යවශ්‍ය Excel වචන (Formulas, Cell, Workbook) ඉංග්‍රීසියෙන්ම තබා ඇත.",
+        searchPlaceholder: "ටියුටෝරියල් සොයන්න... උදා: VLOOKUP, Pivot Table, SUMIFS, Shortcuts...",
+        clearBtn: "මකන්න",
+        readTutorial: "පාඩම කියවන්න",
+        backToTutorials: "සියලුම පාඩම් වෙත",
+        emptyTitle: "ගැලපෙන පාඩම් හමු නොවීය",
+        emptyDesc: "වෙනත් Excel Formula එකක් හෝ Category එකක් තෝරා නැවත උත්සාහ කරන්න.",
+        emptyResetBtn: "සියලුම පාඩම් පෙන්වන්න",
+        playgroundTitle: "Interactive Excel Formula පරීක්ෂා කරන්න",
+        playgroundBadge: "Live Cell Simulator",
+        playgroundDesc: "පහත Sales Workbook වගුව භාවිතා කර ප්‍රධාන Excel Formulas ක්‍රියා කරන ආකාරය සජීවීව අත්හදා බලන්න:",
+        playgroundSelectLabel: "පරීක්ෂා කිරීමට Excel Formula එකක් තෝරන්න",
+        simulatorResultLabel: "Cell ප්‍රතිඵලය (Output)",
+        footerNote: "අත්‍යවශ්‍ය Excel තාක්ෂණික වචන ඉංග්‍රීසියෙන් තබා පහසුවෙන් ඉගෙනීමට නිර්මාණය කර ඇත.",
+        showingCount: (n) => `පාඩම් ${n} ක් පෙන්වයි`,
+        categories: {
+          all: "සියලුම පාඩම් (All)",
+          basics: "මූලික කරුණු (Basics)",
+          formulas: "Formulas & Functions",
+          pivots: "Pivot Tables",
+          analysis: "Data Analysis",
+          shortcuts: "Shortcuts & Tips"
+        },
+        levels: {
+          Beginner: "Beginner (මූලික)",
+          Intermediate: "Intermediate (මධ්‍යම)",
+          Advanced: "Advanced (උසස්)"
+        }
+      },
+      ta: {
+        navSubtitle: "படிப்படியான Excel பாடங்கள்",
+        heroBadge: "Microsoft Excel & Google Sheets வழிகாட்டிகள்",
+        heroTitle: '<span class="text-excel-600">Excel</span> Formulas, Pivot Tables & Data Analysis எளிதாகக் கற்றுக்கொள்ளுங்கள்',
+        heroDesc: "நடைமுறை உதாரணங்களுடன் கூடிய எளிய பாடங்கள். எந்தவொரு அலுவலகத்திலும் நம்பிக்கையுடன் பணியாற்ற அத்தியாவசிய Excel சொற்கள் (Formulas, Cell, Workbook) ஆங்கிலத்திலேயே வைக்கப்பட்டுள்ளன.",
+        searchPlaceholder: "பாடங்களைத் தேடுங்கள்... எ.கா: VLOOKUP, Pivot Table, SUMIFS...",
+        clearBtn: "அழி",
+        readTutorial: "பாடத்தைப் படிக்கவும்",
+        backToTutorials: "அனைத்து பாடங்களுக்கும்",
+        emptyTitle: "பொருத்தமான பாடங்கள் எதுவும் இல்லை",
+        emptyDesc: "வேறு Excel Formula அல்லது Category-ஐத் தேர்ந்தெடுத்து மீண்டும் முயற்சிக்கவும்.",
+        emptyResetBtn: "அனைத்து பாடங்களையும் காட்டு",
+        playgroundTitle: "Interactive Excel Formula சோதனைக்கூடம்",
+        playgroundBadge: "Live Cell Simulator",
+        playgroundDesc: "கீழே உள்ள Sales Workbook அட்டவணையில் முக்கிய Excel Formulas எவ்வாறு செயல்படுகின்றன என்பதை நேரடியாகச் சோதித்துப் பாருங்கள்:",
+        playgroundSelectLabel: "சோதிக்க ஒரு Excel Formula-வைத் தேர்ந்தெடுக்கவும்",
+        simulatorResultLabel: "Cell வெளியீடு (Output)",
+        footerNote: "அத்தியாவசிய Excel தொழில்நுட்பச் சொற்கள் ஆங்கிலத்தில் பாதுகாக்கப்பட்டு எளிதாகக் கற்க வடிவமைக்கப்பட்டுள்ளது.",
+        showingCount: (n) => `${n} பாடங்கள் காட்டப்படுகின்றன`,
+        categories: {
+          all: "அனைத்தும் (All)",
+          basics: "அடிப்படைகள் (Basics)",
+          formulas: "Formulas & Functions",
+          pivots: "Pivot Tables",
+          analysis: "Data Analysis",
+          shortcuts: "Shortcuts & Tips"
+        },
+        levels: {
+          Beginner: "Beginner (ஆரம்பம்)",
+          Intermediate: "Intermediate (நடுத்தர)",
+          Advanced: "Advanced (மேம்பட்ட)"
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. MODULAR ARTICLES REGISTRY (DEVELOPER GUIDE)
+    // =========================================================================
+    // HOW TO ADD NEW EXTERNAL HTML ARTICLES:
+    // 1. Create a separate HTML file inside your `articles/` folder (e.g., `articles/index-match.html`).
+    // 2. Inside that HTML file, wrap each language version in `<div data-lang="en">...</div>`,
+    //    `<div data-lang="si">...</div>`, and `<div data-lang="ta">...</div>`.
+    // 3. Add a new object to `ARTICLES_REGISTRY` below with `htmlFile: "articles/index-match.html"`.
+    //    It will automatically appear as a categorized card on the Home Page!
+    // =========================================================================
+    const ARTICLES_REGISTRY = [
+      {
+        id: "vlookup-vs-xlookup",
+        htmlFile: "articles/vlookup-vs-xlookup.html",
+        category: "formulas",
+        level: "Intermediate",
+        readTime: "6 min",
+        keywords: "VLOOKUP XLOOKUP lookup table array exact match #N/A",
+        title: {
+          en: "VLOOKUP vs XLOOKUP: Which Lookup Formula Should You Use?",
+          si: "VLOOKUP සහ XLOOKUP: ඔබ භාවිතා කළ යුතු හොඳම Lookup Formula එක කුමක්ද?",
+          ta: "VLOOKUP vs XLOOKUP: எந்த Lookup Formula-வை நீங்கள் பயன்படுத்த வேண்டும்?"
+        },
+        summary: {
+          en: "Learn how to search tables vertically with VLOOKUP and why modern XLOOKUP solves left-lookup and column insertion issues.",
+          si: "VLOOKUP භාවිතා කර Table එකක Data සොයන ආකාරය සහ XLOOKUP මගින් වම් පස ඇති Columns පහසුවෙන් සොයන ආකාරය ඉගෙන ගන්න.",
+          ta: "VLOOKUP மூலம் Table-ல் Data தேடும் முறையையும், நவீன XLOOKUP எவ்வாறு இடதுபுற Columns-ஐ எளிதாகத் தேடுகிறது என்பதையும் கற்றுக்கொள்ளுங்கள்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">1. Understanding VLOOKUP Syntax</h2>
+            <p><strong>VLOOKUP</strong> stands for <em>Vertical Lookup</em>. It searches for a key value in the first column of a Table Array and returns a matching value from a specified column number.</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm flex items-center justify-between gap-2">
+              <span>=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])</span>
+              <button onclick="copyText('=VLOOKUP(A2, D2:F20, 3, FALSE)')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-sans text-xs">Copy Example</button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. Why XLOOKUP is Better</h2>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><strong>Works Left or Right:</strong> Unlike VLOOKUP, XLOOKUP does not require the lookup column to be on the far left.</li>
+              <li><strong>Built-in Error Handling:</strong> Includes an optional <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">[if_not_found]</code> parameter so you don't need <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">IFERROR</code>.</li>
+              <li><strong>Exact Match by Default:</strong> No need to type <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">FALSE</code> at the end.</li>
+            </ul>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=XLOOKUP(A2, E2:E20, D2:D20, "Not Found")</span>
+              <button onclick="copyText('=XLOOKUP(A2, E2:E20, D2:D20, &quot;Not Found&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">1. VLOOKUP Formula එක හඳුනා ගනිමු</h2>
+            <p><strong>VLOOKUP</strong> (Vertical Lookup) මගින් Table Array එකක පළමු Column එකේ ඇති අගයක් පරීක්ෂා කර, එයට අදාළ වෙනත් Column එකක Data ලබා දෙයි. සෑම විටම නිවැරදිම අගය (Exact Match) ලබා ගැනීමට අවසානයට <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">FALSE</code> යොදන්න.</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm flex items-center justify-between gap-2">
+              <span>=VLOOKUP(A2, D2:F20, 3, FALSE)</span>
+              <button onclick="copyText('=VLOOKUP(A2, D2:F20, 3, FALSE)')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. XLOOKUP වඩාත් පහසු වන්නේ ඇයි?</h2>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><strong>වම් සහ දකුණු දෙපසටම වැඩ කරයි:</strong> VLOOKUP මෙන් නොව, XLOOKUP මගින් වම් පස ඇති Column එකක Data වුවද ලබා ගත හැක.</li>
+              <li><strong>#N/A Error පාලනය:</strong> Data හමු නොවුණහොත් පෙන්විය යුතු වචනය Formula එක ඇතුළෙම ලිවිය හැක.</li>
+            </ul>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=XLOOKUP(A2, E2:E20, D2:D20, "Not Found")</span>
+              <button onclick="copyText('=XLOOKUP(A2, E2:E20, D2:D20, &quot;Not Found&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">1. VLOOKUP Formula அறிமுகம்</h2>
+            <p><strong>VLOOKUP</strong> என்பது Table Array-ன் முதல் Column-ல் உள்ள மதிப்பைத் தேடி, அதற்குப் பொருத்தமான மற்றொரு Column-ன் Data-வை வழங்குகிறது. சரியான பொருத்தத்திற்கு (Exact Match) இறுதியில் <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">FALSE</code> சேர்க்கவும்.</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm flex items-center justify-between gap-2">
+              <span>=VLOOKUP(A2, D2:F20, 3, FALSE)</span>
+              <button onclick="copyText('=VLOOKUP(A2, D2:F20, 3, FALSE)')" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">2. XLOOKUP ஏன் சிறந்தது?</h2>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><strong>இடது மற்றும் வலது புறம் தேடும் வசதி:</strong> XLOOKUP மூலம் இடதுபுறத்தில் உள்ள Column-களின் Data-வையும் எளிதாகப் பெறலாம்.</li>
+              <li><strong>உள்ளமைக்கப்பட்ட Error கையாளுதல்:</strong> Data கிடைக்காதபோது காட்ட வேண்டிய செய்தியை Formula-விலேயே கொடுக்கலாம்.</li>
+            </ul>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=XLOOKUP(A2, E2:E20, D2:D20, "Not Found")</span>
+              <button onclick="copyText('=XLOOKUP(A2, E2:E20, D2:D20, &quot;Not Found&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+          `
+        }
+      },
+      {
+        id: "sumifs-countifs-guide",
+        htmlFile: "articles/sumifs-countifs.html",
+        category: "formulas",
+        level: "Beginner",
+        readTime: "5 min",
+        keywords: "SUMIFS COUNTIFS conditional sum criteria range",
+        title: {
+          en: "Mastering SUMIFS & COUNTIFS for Conditional Reports",
+          si: "Conditional Reports සඳහා SUMIFS සහ COUNTIFS නිවැරදිව භාවිතා කරමු",
+          ta: "Conditional Reports-க்கு SUMIFS & COUNTIFS பயன்படுத்துவது எப்படி?"
+        },
+        summary: {
+          en: "Calculate totals and counts based on multiple conditions like Region, Date, and Product Category in seconds.",
+          si: "Region, Date සහ Product වැනි කොන්දේසි (Criteria) කිහිපයක් යටතේ එකතුව සහ ගණන ලබා ගන්නා ආකාරය ඉගෙන ගන්න.",
+          ta: "Region, Date மற்றும் Product போன்ற பல நிபந்தனைகளின் (Criteria) அடிப்படையில் கூட்டுத்தொகை மற்றும் எண்ணிக்கையைக் கணக்கிடுங்கள்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">How SUMIFS Works</h2>
+            <p>Use <strong>SUMIFS</strong> when you want to sum numbers in a range only when multiple criteria are met. Notice that <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">sum_range</code> always comes first!</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=SUMIFS(C2:C100, A2:A100, "Colombo", B2:B100, ">5000")</span>
+              <button onclick="copyText('=SUMIFS(C2:C100, A2:A100, &quot;Colombo&quot;, B2:B100, &quot;>5000&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy</button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">Counting Matching Rows with COUNTIFS</h2>
+            <p><strong>COUNTIFS</strong> counts how many rows satisfy all your specified conditions simultaneously.</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm flex items-center justify-between gap-2">
+              <span>=COUNTIFS(A2:A100, "Colombo", D2:D100, "Paid")</span>
+              <button onclick="copyText('=COUNTIFS(A2:A100, &quot;Colombo&quot;, D2:D100, &quot;Paid&quot;)')" class="px-3 py-1 rounded-lg bg-white/10 text-white font-sans text-xs">Copy</button>
+            </div>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">SUMIFS භාවිතා කරන ආකාරය</h2>
+            <p>කොන්දේසි (Criteria) එකකට වඩා වැඩි ගණනක් සම්පූර්ණ වන විට පමණක් අගයන් එකතු කිරීමට <strong>SUMIFS</strong> භාවිතා කරයි. මෙහිදී පළමුවෙන්ම එකතු කළ යුතු <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">sum_range</code> එක ලබා දිය යුතුය.</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=SUMIFS(C2:C100, A2:A100, "Colombo", B2:B100, ">5000")</span>
+              <button onclick="copyText('=SUMIFS(C2:C100, A2:A100, &quot;Colombo&quot;, B2:B100, &quot;>5000&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy</button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">COUNTIFS මගින් ගණන් කිරීම</h2>
+            <p>නිශ්චිත Criteria කිහිපයකට ගැලපෙන Rows ගණන සෙවීමට <strong>COUNTIFS</strong> යොදා ගනී.</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm flex items-center justify-between gap-2">
+              <span>=COUNTIFS(A2:A100, "Colombo", D2:D100, "Paid")</span>
+              <button onclick="copyText('=COUNTIFS(A2:A100, &quot;Colombo&quot;, D2:D100, &quot;Paid&quot;)')" class="px-3 py-1 rounded-lg bg-white/10 text-white font-sans text-xs">Copy</button>
+            </div>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">SUMIFS செயல்படும் விதம்</h2>
+            <p>ஒன்றுக்கு மேற்பட்ட நிபந்தனைகள் (Criteria) பூர்த்தியாகும்போது மட்டும் எண்களைக் கூட்ட <strong>SUMIFS</strong> பயன்படுகிறது. இதில் <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">sum_range</code> எப்போதும் முதலில் வர வேண்டும்.</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=SUMIFS(C2:C100, A2:A100, "Colombo", B2:B100, ">5000")</span>
+              <button onclick="copyText('=SUMIFS(C2:C100, A2:A100, &quot;Colombo&quot;, B2:B100, &quot;>5000&quot;)')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy</button>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 mt-6">COUNTIFS மூலம் Rows எண்ணுதல்</h2>
+            <p>குறிப்பிட்ட பல நிபந்தனைகளுக்குப் பொருந்தும் Rows எண்ணிக்கையைக் கண்டறிய <strong>COUNTIFS</strong> பயன்படுகிறது.</p>
+            <div class="p-4 rounded-2xl bg-slate-900 text-emerald-400 font-mono text-sm flex items-center justify-between gap-2">
+              <span>=COUNTIFS(A2:A100, "Colombo", D2:D100, "Paid")</span>
+              <button onclick="copyText('=COUNTIFS(A2:A100, &quot;Colombo&quot;, D2:D100, &quot;Paid&quot;)')" class="px-3 py-1 rounded-lg bg-white/10 text-white font-sans text-xs">Copy</button>
+            </div>
+          `
+        }
+      },
+      {
+        id: "pivot-tables-dashboard",
+        htmlFile: "articles/pivot-tables-guide.html",
+        category: "pivots",
+        level: "Intermediate",
+        readTime: "7 min",
+        keywords: "Pivot Table Slicers Rows Columns Values Summary Report",
+        title: {
+          en: "Build Interactive Summaries with Pivot Tables & Slicers",
+          si: "Pivot Tables සහ Slicers භාවිතා කර ඉක්මනින් Summary Reports සාදමු",
+          ta: "Pivot Tables & Slicers மூலம் Interactive Reports உருவாக்குவது எப்படி?"
+        },
+        summary: {
+          en: "Summarize thousands of rows in 3 clicks without writing a single formula using Excel Pivot Tables and visual Slicers.",
+          si: "කිසිදු Formula එකක් නොලියා දත්ත දහස් ගණනක් තත්පර කිහිපයකින් සාරාංශ කිරීමට Pivot Table සහ Slicers භාවිතා කරන ආකාරය.",
+          ta: "எந்தவொரு Formula-வும் எழுதாமல் ஆயிரக்கணக்கான Data-க்களை சில நொடிகளில் சுருக்கமாக மாற்ற Pivot Tables மற்றும் Slicers பயன்படுத்தவும்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">Step-by-Step: Creating Your First Pivot Table</h2>
+            <ol class="list-decimal pl-6 space-y-2">
+              <li>Click any single cell inside your structured data table (ensure there are no blank header columns).</li>
+              <li>Convert your range into an official Excel Table by pressing <strong>Ctrl + T</strong>.</li>
+              <li>Go to <strong>Insert &gt; PivotTable</strong> and click <strong>OK</strong>.</li>
+              <li>Drag <em>Category</em> into <strong>Rows</strong>, <em>Region</em> into <strong>Columns</strong>, and <em>Sales</em> into <strong>Values</strong>.</li>
+            </ol>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 text-sm text-excel-900 mt-4">
+              <strong>Pro Tip:</strong> Go to <em>PivotTable Analyze &gt; Insert Slicer</em> to add clickable filter buttons for interactive dashboards!
+            </div>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">Pivot Table එකක් සාදන පියවර</h2>
+            <ol class="list-decimal pl-6 space-y-2">
+              <li>ඔබේ Data Table එකේ ඕනෑම Cell එකක් මත Click කරන්න (සෑම Column එකකටම Header එකක් තිබිය යුතුය).</li>
+              <li><strong>Ctrl + T</strong> ඔබා එය Excel Table එකක් බවට පත් කරන්න.</li>
+              <li>ඉහළ Menu එකේ <strong>Insert &gt; PivotTable</strong> තෝරා <strong>OK</strong> Click කරන්න.</li>
+              <li>දකුණු පස ඇති Field List එකෙන් <em>Category</em> යන්න <strong>Rows</strong> වෙතද, <em>Sales</em> යන්න <strong>Values</strong> වෙතද Drag කරන්න.</li>
+            </ol>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 text-sm text-excel-900 mt-4">
+              <strong>Pro Tip:</strong> <em>PivotTable Analyze &gt; Insert Slicer</em> තේරීමෙන් ඔබේ Report එකට ලස්සන Filter Buttons එකතු කරගත හැක!
+            </div>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">Pivot Table உருவாக்கும் படிகள்</h2>
+            <ol class="list-decimal pl-6 space-y-2">
+              <li>உங்கள் Data Table-ல் உள்ள ஏதேனும் ஒரு Cell-ஐ Click செய்யவும் (அனைத்து Columns-க்கும் Header இருப்பதை உறுதிசெய்யவும்).</li>
+              <li><strong>Ctrl + T</strong> அழுத்தி அதை Excel Table-ஆக மாற்றவும்.</li>
+              <li>மேலே உள்ள Menu-வில் <strong>Insert &gt; PivotTable</strong> என்பதைத் தேர்ந்தெடுத்து <strong>OK</strong> அழுத்தவும்.</li>
+              <li><em>Category</em> என்பதை <strong>Rows</strong> பகுதியிலும், <em>Sales</em> என்பதை <strong>Values</strong> பகுதியிலும் இழுத்து விடவும்.</li>
+            </ol>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 text-sm text-excel-900 mt-4">
+              <strong>Pro Tip:</strong> <em>PivotTable Analyze &gt; Insert Slicer</em> மூலம் உங்கள் Report-க்கு அழகான Filter பொத்தான்களைச் சேர்க்கலாம்!
+            </div>
+          `
+        }
+      },
+      {
+        id: "top-excel-shortcuts",
+        htmlFile: "articles/excel-shortcuts.html",
+        category: "shortcuts",
+        level: "Beginner",
+        readTime: "4 min",
+        keywords: "Shortcut Keys Ctrl Alt AutoSum Flash Fill Table",
+        title: {
+          en: "Top 15 Excel Keyboard Shortcuts to Save Hours Every Week",
+          si: "සෑම සතියකම පැය ගණනක් ඉතිරි කරන වැදගත්ම Excel Shortcut Keys 15",
+          ta: "ஒவ்வொரு வாரமும் பல மணிநேரத்தை மிச்சப்படுத்தும் 15 Excel Shortcut Keys"
+        },
+        summary: {
+          en: "Stop reaching for your mouse! Master essential Ctrl and Alt shortcuts for navigation, formatting, AutoSum, and Flash Fill.",
+          si: "Mouse එක භාවිතා නොකර වේගයෙන් Data Entry සහ Formatting කිරීමට අත්‍යවශ්‍යම Keyboard Shortcut Keys ඉගෙන ගන්න.",
+          ta: "Mouse பயன்படுத்தாமல் விரைவாக Data Entry மற்றும் Formatting செய்ய அத்தியாவசிய Keyboard Shortcut Keys கற்றுக்கொள்ளுங்கள்."
+        },
+        content: {
+          en: `
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-100 text-slate-700 font-bold">
+                  <tr>
+                    <th class="p-3 border-b">Shortcut Key</th>
+                    <th class="p-3 border-b">Action in Excel</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Alt + =</td><td class="p-3">Insert <strong>AutoSum</strong> formula automatically</td></tr>
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Ctrl + E</td><td class="p-3">Run <strong>Flash Fill</strong> to split or combine text patterns</td></tr>
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Ctrl + T</td><td class="p-3">Convert selected data into an official <strong>Excel Table</strong></td></tr>
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Ctrl + Shift + L</td><td class="p-3">Toggle <strong>Filter</strong> dropdown arrows on/off</td></tr>
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Ctrl + ;</td><td class="p-3">Insert today's static <strong>Date</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+          si: `
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-100 text-slate-700 font-bold">
+                  <tr>
+                    <th class="p-3 border-b">Shortcut Key</th>
+                    <th class="p-3 border-b">Excel හි සිදුවන කාර්යය</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Alt + =</td><td class="p-3">ස්වයංක්‍රීයව <strong>AutoSum</strong> Formula එක ඇතුළත් කරයි</td></tr>
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Ctrl + E</td><td class="p-3"><strong>Flash Fill</strong> භාවිතයෙන් නම් හෝ අංක ඉක්මනින් වෙන් කරයි</td></tr>
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Ctrl + T</td><td class="p-3">තෝරාගත් Data කොටස <strong>Excel Table</strong> එකක් බවට පත් කරයි</td></tr>
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Ctrl + Shift + L</td><td class="p-3"><strong>Filter</strong> Buttons සක්‍රිය හෝ අක්‍රිය කරයි</td></tr>
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Ctrl + ;</td><td class="p-3">අද දිනය (<strong>Date</strong>) Cell එකට ඇතුළත් කරයි</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+          ta: `
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-100 text-slate-700 font-bold">
+                  <tr>
+                    <th class="p-3 border-b">Shortcut Key</th>
+                    <th class="p-3 border-b">Excel-ல் நடைபெறும் செயல்</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Alt + =</td><td class="p-3">தானாகவே <strong>AutoSum</strong> Formula-வைச் சேர்க்கும்</td></tr>
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Ctrl + E</td><td class="p-3"><strong>Flash Fill</strong> மூலம் உரைகளை விரைவாகப் பிரிக்கும்</td></tr>
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Ctrl + T</td><td class="p-3">தேர்ந்தெடுத்த Data-வை <strong>Excel Table</strong>-ஆக மாற்றும்</td></tr>
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Ctrl + Shift + L</td><td class="p-3"><strong>Filter</strong> பொத்தான்களை இயக்க அல்லது நிறுத்த உதவும்</td></tr>
+                  <tr><td class="p-3 font-mono font-bold text-excel-700">Ctrl + ;</td><td class="p-3">இன்றைய தேதியை (<strong>Date</strong>) Cell-ல் உள்ளிடும்</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `
+        }
+      },
+      {
+        id: "conditional-formatting",
+        htmlFile: "articles/conditional-formatting.html",
+        category: "analysis",
+        level: "Beginner",
+        readTime: "5 min",
+        keywords: "Conditional Formatting Highlight Duplicate Color Scales Data Bars",
+        title: {
+          en: "Highlight Key Trends Automatically with Conditional Formatting",
+          si: "Conditional Formatting මගින් වැදගත් දත්ත ස්වයංක්‍රීයව වර්ණ ගන්වමු",
+          ta: "Conditional Formatting மூலம் முக்கிய Data-க்களைத் தானாகவே Highlight செய்யுங்கள்"
+        },
+        summary: {
+          en: "Spot duplicate entries, overdue invoices, and top-performing sales automatically using dynamic cell rules.",
+          si: "Duplicate අගයන්, ප්‍රමාද වූ ගෙවීම් සහ ඉහළම විකුණුම් ස්වයංක්‍රීයව වර්ණවත් කර පෙන්වන ආකාරය ඉගෙන ගන්න.",
+          ta: "Duplicate மதிப்புகள், நிலுவையில் உள்ள கட்டணங்கள் மற்றும் அதிக விற்பனையை தானாகவே வண்ணமயமாக்கிக் காட்டுங்கள்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">Highlight Entire Rows Using a Custom Formula</h2>
+            <p>Select your data rows (e.g., <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">A2:E50</code>), go to <strong>Home &gt; Conditional Formatting &gt; New Rule &gt; Use a formula</strong>, and enter:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=$E2="Overdue"</span>
+              <button onclick="copyText('=$E2=&quot;Overdue&quot;')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Rule</button>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">Notice the <code class="font-mono">$</code> sign before column <strong>E</strong> locks the column check while allowing the row number to adjust automatically.</p>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">Custom Formula එකකින් මුළු Row එකම වර්ණ ගැන්වීම</h2>
+            <p>ඔබේ Data Rows (උදා: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">A2:E50</code>) තෝරා <strong>Home &gt; Conditional Formatting &gt; New Rule &gt; Use a formula</strong> වෙත ගොස් පහත Formula එක ලබා දෙන්න:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=$E2="Overdue"</span>
+              <button onclick="copyText('=$E2=&quot;Overdue&quot;')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Rule</button>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">මෙහි <strong>E</strong> අකුරට ඉදිරියෙන් <code class="font-mono">$</code> ලකුණ යෙදීමෙන් මුළු Row එකම E Column එකේ අගය මත පදනම්ව වර්ණ ගැන්වේ.</p>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">Custom Formula மூலம் முழு Row-ஐயும் வண்ணமயமாக்குதல்</h2>
+            <p>உங்கள் Data Rows-ஐத் தேர்ந்தெடுத்து (எ.கா: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">A2:E50</code>), <strong>Home &gt; Conditional Formatting &gt; New Rule &gt; Use a formula</strong> சென்று கீழே உள்ள Formula-வை உள்ளிடவும்:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=$E2="Overdue"</span>
+              <button onclick="copyText('=$E2=&quot;Overdue&quot;')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Rule</button>
+            </div>
+            <p class="mt-3 text-sm text-slate-600">இங்கு <strong>E</strong> எழுத்திற்கு முன்னால் <code class="font-mono">$</code> குறியீட்டை இடுவதால் முழு Row-ம் E Column மதிப்பின் அடிப்படையில் வண்ணமயமாகும்.</p>
+          `
+        }
+      },
+      {
+        id: "data-cleaning-basics",
+        htmlFile: "articles/data-cleaning-basics.html",
+        category: "basics",
+        level: "Beginner",
+        readTime: "4 min",
+        keywords: "TRIM PROPER CLEAN Remove Duplicates Data Cleaning",
+        title: {
+          en: "Clean Messy Imported Data with TRIM, PROPER & Remove Duplicates",
+          si: "අපිළිවෙල Data පිරිසිදු කිරීමට TRIM, PROPER සහ Remove Duplicates භාවිතා කරමු",
+          ta: "TRIM, PROPER & Remove Duplicates மூலம் Data-வைச் சுத்தம் செய்வது எப்படி?"
+        },
+        summary: {
+          en: "Fix extra spaces, inconsistent capitalization, and duplicate records when importing CSV or ERP reports into Excel.",
+          si: "CSV හෝ වෙනත් System වලින් ලබාගන්නා Data වල ඇති අමතර හිස්තැන් සහ Duplicate Records ඉවත් කරන ආකාරය ඉගෙන ගන්න.",
+          ta: "CSV அல்லது ERP அறிக்கைகளிலிருந்து இறக்குமதி செய்யப்படும் Data-வில் உள்ள கூடுதல் இடைவெளிகள் மற்றும் Duplicate பதிவுகளை நீக்குங்கள்."
+        },
+        content: {
+          en: `
+            <h2 class="text-xl font-bold text-slate-900">Combine TRIM and PROPER in One Formula</h2>
+            <p>When names are imported in all-caps with extra spaces like <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">"  KASUN   PERERA "</code>, wrap <strong>TRIM</strong> inside <strong>PROPER</strong> to fix both issues at once:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=PROPER(TRIM(A2))</span>
+              <button onclick="copyText('=PROPER(TRIM(A2))')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+            <p class="mt-3">Result: <span class="font-semibold text-excel-700">"Kasun Perera"</span></p>
+          `,
+          si: `
+            <h2 class="text-xl font-bold text-slate-900">TRIM සහ PROPER එකට භාවිතා කිරීම</h2>
+            <p>වෙනත් System වලින් ගන්නා නම් වල අමතර හිස්තැන් සහ Capital අකුරු අපිළිවෙලට ඇති විට (උදා: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">"  KASUN   PERERA "</code>), <strong>TRIM</strong> සහ <strong>PROPER</strong> Formulas එකට යොදා නිවැරදි කරගත හැක:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=PROPER(TRIM(A2))</span>
+              <button onclick="copyText('=PROPER(TRIM(A2))')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+            <p class="mt-3">ප්‍රතිඵලය: <span class="font-semibold text-excel-700">"Kasun Perera"</span></p>
+          `,
+          ta: `
+            <h2 class="text-xl font-bold text-slate-900">TRIM மற்றும் PROPER-ஐ ஒன்றாகப் பயன்படுத்துதல்</h2>
+            <p>பெயர்களில் கூடுதல் இடைவெளிகள் மற்றும் எழுத்துப் பிழைகள் இருக்கும்போது (எ.கா: <code class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">"  KASUN   PERERA "</code>), <strong>TRIM</strong> மற்றும் <strong>PROPER</strong> Formulas-ஐ ஒன்றாகப் பயன்படுத்தி சரிசெய்யலாம்:</p>
+            <div class="p-4 rounded-2xl bg-excel-50 border border-excel-200 font-mono text-sm text-excel-900 flex items-center justify-between gap-2">
+              <span>=PROPER(TRIM(A2))</span>
+              <button onclick="copyText('=PROPER(TRIM(A2))')" class="px-3 py-1 rounded-lg bg-excel-600 text-white font-sans text-xs">Copy Formula</button>
+            </div>
+            <p class="mt-3">வெளியீடு: <span class="font-semibold text-excel-700">"Kasun Perera"</span></p>
+          `
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    let currentLang = 'en';
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let activeArticleId = null;
+
+    // =========================================================================
+    // 4. INITIALIZATION & LANGUAGE RENDERING
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderUI();
+      runFormulaSimulator();
+    });
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      // Update active button styling
+      ['en', 'si', 'ta'].forEach((code) => {
+        const btn = document.getElementById(`lang-btn-${code}`);
+        if (code === lang) {
+          btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition bg-white text-excel-700 shadow-sm';
+        } else {
+          btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+        }
+      });
+
+      renderUI();
+
+      // If currently viewing an article, re-render it in the newly selected language
+      if (activeArticleId) {
+        openArticle(activeArticleId);
+      }
+    }
+
+    function renderUI() {
+      const t = UI_STRINGS[currentLang];
+
+      document.getElementById('nav-subtitle').textContent = t.navSubtitle;
+      document.getElementById('hero-badge').textContent = t.heroBadge;
+      document.getElementById('hero-title').innerHTML = t.heroTitle;
+      document.getElementById('hero-desc').textContent = t.heroDesc;
+      document.getElementById('search-input').placeholder = t.searchPlaceholder;
+      document.getElementById('clear-search-btn').textContent = t.clearBtn;
+      document.getElementById('btn-back-label').textContent = t.backToTutorials;
+      document.getElementById('empty-title').textContent = t.emptyTitle;
+      document.getElementById('empty-desc').textContent = t.emptyDesc;
+      document.getElementById('empty-reset-btn').textContent = t.emptyResetBtn;
+      document.getElementById('playground-title').textContent = t.playgroundTitle;
+      document.getElementById('playground-badge').textContent = t.playgroundBadge;
+      document.getElementById('playground-desc').textContent = t.playgroundDesc;
+      document.getElementById('playground-select-label').textContent = t.playgroundSelectLabel;
+      document.getElementById('simulator-result-label').textContent = t.simulatorResultLabel;
+      document.getElementById('footer-note').textContent = t.footerNote;
+
+      renderCategoryTabs();
+      renderTutorialCards();
+    }
+
+    // =========================================================================
+    // 5. CATEGORY FILTERING & SEARCH
+    // =========================================================================
+    function renderCategoryTabs() {
+      const t = UI_STRINGS[currentLang];
+      const container = document.getElementById('category-tabs');
+      const categoryKeys = ['all', 'basics', 'formulas', 'pivots', 'analysis', 'shortcuts'];
+
+      container.innerHTML = categoryKeys.map((key) => {
+        const isActive = currentCategory === key;
+        const activeClasses = isActive
+          ? 'bg-excel-600 text-white shadow-xs border-excel-600'
+          : 'bg-white text-slate-700 hover:bg-slate-100 border-slate-200';
+        return `
+          <button
+            onclick="selectCategory('${key}')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border whitespace-nowrap transition ${activeClasses}"
+          >
+            ${t.categories[key]}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(categoryKey) {
+      currentCategory = categoryKey;
+      renderCategoryTabs();
+      renderTutorialCards();
+    }
+
+    function handleSearch() {
+      const input = document.getElementById('search-input');
+      searchQuery = input.value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderTutorialCards();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      searchQuery = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderTutorialCards();
+    }
+
+    function resetFilters() {
+      currentCategory = 'all';
+      clearSearch();
+      renderCategoryTabs();
+      renderTutorialCards();
+    }
+
+    // =========================================================================
+    // 6. TUTORIAL CARDS RENDERER
+    // =========================================================================
+    function renderTutorialCards() {
+      const t = UI_STRINGS[currentLang];
+      const grid = document.getElementById('tutorials-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = ARTICLES_REGISTRY.filter((article) => {
+        const matchesCategory = currentCategory === 'all' || article.category === currentCategory;
+        if (!matchesCategory) return false;
+
+        if (!searchQuery) return true;
+        const haystack = [
+          article.title.en,
+          article.title[currentLang],
+          article.summary.en,
+          article.summary[currentLang],
+          article.keywords,
+          article.category
+        ].join(' ').toLowerCase();
+
+        return haystack.includes(searchQuery);
+      });
+
+      document.getElementById('results-count').textContent = t.showingCount(filtered.length);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((article) => {
+        const levelColor =
+          article.level === 'Beginner'
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : article.level === 'Intermediate'
+            ? 'bg-amber-50 text-amber-700 border-amber-200'
+            : 'bg-rose-50 text-rose-700 border-rose-200';
+
+        return `
+          <article class="group bg-white rounded-3xl border border-slate-200 hover:border-excel-500 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden">
+            <div class="p-6">
+              <!-- Top Metadata Row -->
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <span class="px-3 py-1 rounded-full bg-excel-50 text-excel-700 text-xs font-bold">
+                  ${t.categories[article.category]}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${levelColor}">
+                  ${t.levels[article.level]}
+                </span>
+              </div>
+
+              <!-- Card Title -->
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-excel-700 transition leading-snug mb-2.5">
+                ${article.title[currentLang]}
+              </h3>
+
+              <!-- Card Summary -->
+              <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
+                ${article.summary[currentLang]}
+              </p>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="px-6 py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path stroke-linecap="round" d="M12 6v6l4 2" />
+                </svg>
+                <span>${article.readTime}</span>
+              </div>
+
+              <button
+                onclick="openArticle('${article.id}')"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-excel-600 hover:bg-excel-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition"
+              >
+                <span>${t.readTutorial}</span>
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. MODULAR EXTERNAL HTML LOADER + FALLBACK READER
+    // Attempts to fetch the separate `.html` document first (e.g., articles/vlookup-vs-xlookup.html).
+    // If running locally or if the file isn't created yet, seamlessly uses built-in content.
+    // =========================================================================
+    async function openArticle(articleId) {
+      const article = ARTICLES_REGISTRY.find((a) => a.id === articleId);
+      if (!article) return;
+
+      activeArticleId = articleId;
+      const t = UI_STRINGS[currentLang];
+
+      // Switch Views
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('article-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Populate Header Metadata
+      document.getElementById('reader-category').textContent = t.categories[article.category];
+      document.getElementById('reader-level').textContent = t.levels[article.level];
+      document.getElementById('reader-time').textContent = `• ${article.readTime}`;
+      document.getElementById('reader-title').textContent = article.title[currentLang];
+      document.getElementById('reader-summary').textContent = article.summary[currentLang];
+
+      const readerBody = document.getElementById('reader-body');
+      readerBody.innerHTML = `<div class="py-8 text-center text-sm text-slate-400">Loading tutorial document...</div>`;
+
+      // Try loading external separate HTML file if hosted on HTTP/HTTPS
+      try {
+        if (window.location.protocol.startsWith('http')) {
+          const response = await fetch(article.htmlFile);
+          if (response.ok) {
+            const rawHtml = await response.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(rawHtml, 'text/html');
+            const langBlock = doc.querySelector(`[data-lang="${currentLang}"]`) || doc.querySelector('[data-lang="en"]');
+            if (langBlock) {
+              readerBody.innerHTML = langBlock.innerHTML;
+              return;
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback silently to built-in article HTML content
+      }
+
+      // Render built-in trilingual HTML content
+      readerBody.innerHTML = article.content[currentLang] || article.content.en;
+    }
+
+    function showHomeView() {
+      activeArticleId = null;
+      document.getElementById('article-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE EXCEL FORMULA SIMULATOR
+    // =========================================================================
+    function runFormulaSimulator() {
+      const preset = document.getElementById('formula-preset').value;
+      const formulaTextEl = document.getElementById('simulator-formula-text');
+      const outputEl = document.getElementById('simulator-output');
+      const explanationEl = document.getElementById('simulator-explanation');
+
+      const formulas = {
+        SUM: {
+          formula: '=SUM(C2:C5)',
+          result: '10,700',
+          explanation: {
+            en: 'Adds all numeric values in range C2:C5 (4500 + 1200 + 3200 + 1800).',
+            si: 'C2:C5 පරාසයේ ඇති සියලුම සංඛ්‍යා එකතු කරයි (4500 + 1200 + 3200 + 1800).',
+            ta: 'C2:C5 வரம்பில் உள்ள அனைத்து எண்களையும் கூட்டுகிறது (4500 + 1200 + 3200 + 1800).'
+          }
+        },
+        AVERAGE: {
+          formula: '=AVERAGE(C2:C5)',
+          result: '2,675',
+          explanation: {
+            en: 'Calculates the arithmetic mean of Sales in C2:C5 (10,700 ÷ 4).',
+            si: 'C2:C5 හි ඇති Sales අගයන් 4 හි සාමාන්‍යය (Average) ගණනය කරයි (10,700 ÷ 4).',
+            ta: 'C2:C5-ல் உள்ள Sales மதிப்புகளின் சராசரியைக் (Average) கணக்கிடுகிறது (10,700 ÷ 4).'
+          }
+        },
+        SUMIFS: {
+          formula: '=SUMIFS(C2:C5, B2:B5, "Colombo")',
+          result: '7,700',
+          explanation: {
+            en: 'Sums Sales (C2:C5) only where Region (B2:B5) equals "Colombo" (4500 + 3200).',
+            si: 'Region (B2:B5) "Colombo" වන විට පමණක් Sales (C2:C5) එකතු කරයි (4500 + 3200).',
+            ta: 'Region (B2:B5) "Colombo" ஆக இருக்கும்போது மட்டும் Sales (C2:C5)-ஐக் கூட்டுகிறது (4500 + 3200).'
+          }
+        },
+        IF: {
+          formula: '=IF(C2>=D2, "Target Achieved", "Below Target")',
+          result: '"Target Achieved"',
+          explanation: {
+            en: 'Checks if Laptop Pro Sales (4500) is greater than or equal to Target (4000).',
+            si: 'Laptop Pro හි Sales (4500), Target (4000) ට වඩා වැඩි හෝ සමාන දැයි පරීක්ෂා කරයි.',
+            ta: 'Laptop Pro Sales (4500), Target (4000)-ஐ விட அதிகமாக உள்ளதா எனச் சரிபார்க்கிறது.'
+          }
+        },
+        XLOOKUP: {
+          formula: '=XLOOKUP("4K Monitor", A2:A5, C2:C5)',
+          result: '3,200',
+          explanation: {
+            en: 'Finds "4K Monitor" in A2:A5 and returns the corresponding Sales value from C2:C5.',
+            si: 'A2:A5 තුළ "4K Monitor" සොයා, C2:C5 හි ඊට අදාළ Sales අගය ලබා දෙයි.',
+            ta: 'A2:A5-ல் "4K Monitor"-ஐத் தேடி, C2:C5-ல் உள்ள Sales மதிப்பை வழங்குகிறது.'
+          }
+        },
+        COUNTIF: {
+          formula: '=COUNTIF(C2:C5, ">2000")',
+          result: '2',
+          explanation: {
+            en: 'Counts how many cells in C2:C5 have Sales greater than 2,000 (4500 and 3200).',
+            si: 'C2:C5 පරාසයේ 2,000 ට වඩා වැඩි Sales ඇති Cells ගණන ගණනය කරයි (4500 සහ 3200).',
+            ta: 'C2:C5 வரம்பில் 2,000-க்கு மேல் Sales உள்ள Cells எண்ணிக்கையைக் கணக்கிடுகிறது.'
+          }
+        }
+      };
+
+      const selected = formulas[preset] || formulas.SUM;
+      formulaTextEl.textContent = selected.formula;
+      outputEl.textContent = selected.result;
+      explanationEl.textContent = selected.explanation[currentLang] || selected.explanation.en;
+    }
+
+    // =========================================================================
+    // 9. CLIPBOARD & TOAST UTILITIES (Using execCommand fallback, no alert())
+    // =========================================================================
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied to clipboard!');
+      } catch (err) {
+        showToast('Unable to copy text');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-opacity duration-300';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2200);
+    }
+  </script>
+</body>
+</html>

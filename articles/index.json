@@ -71,6 +71,294 @@
         "si": "සංකීර්ණ Formulas පහසුවෙන් කියවිය හැකි වන පරිදි Named Ranges සාදා, Formula සම්බන්ධතා පරීක්ෂා කරමු.",
         "ta": "Named Ranges மூலம் Formulas-ஐ எளிதாகப் புரியும்படி மாற்றி, Precedents மற்றும் Dependents மூலம் பிழைகளைக் கண்டறியவும்."
       }
+    },
+    {
+      "id": "excel-basics-interface",
+      "htmlFile": "articles/excel-basics-interface.html",
+      "category": "basics",
+      "level": "Beginner",
+      "readTime": "5 min",
+      "keywords": "Workbook Worksheet Cell Row Column Ribbon Formula Bar basics",
+      "title": {
+        "en": "Excel Interface & Core Concepts: Workbook, Sheet, and Cell",
+        "si": "Excel මූලික හැඳින්වීම: Workbook, Worksheet, සහ Cell",
+        "ta": "Excel அறிமுகம்: Workbook, Worksheet மற்றும் Cell அடிப்படைகள்"
+      },
+      "summary": {
+        "en": "Understand how rows, columns, cell references, and the Formula Bar work together in every Excel file.",
+        "si": "Rows, Columns, Cell References සහ Formula Bar එක ක්‍රියා කරන ආකාරය මුල සිට ඉගෙන ගන්න.",
+        "ta": "Rows, Columns, Cell References மற்றும் Formula Bar எவ்வாறு செயல்படுகின்றன என்பதை அறிந்து கொள்ளுங்கள்."
+      }
+    },
+    {
+      "id": "vlookup-vs-xlookup",
+      "htmlFile": "articles/vlookup-vs-xlookup.html",
+      "category": "formulas",
+      "level": "Intermediate",
+      "readTime": "7 min",
+      "keywords": "VLOOKUP XLOOKUP lookup table array exact match",
+      "title": {
+        "en": "VLOOKUP vs XLOOKUP: Modern Data Lookup Guide",
+        "si": "VLOOKUP සහ XLOOKUP: Data සොයා ගැනීමේ නවීන ක්‍රම",
+        "ta": "VLOOKUP vs XLOOKUP: Data தேடுவதற்கான முழுமையான வழிகாட்டி"
+      },
+      "summary": {
+        "en": "Compare classic VLOOKUP with modern XLOOKUP and see why XLOOKUP solves left-lookup and column-insert issues.",
+        "si": "සාම්ප්‍රදායික VLOOKUP සහ නවීන XLOOKUP අතර වෙනස සහ ඒවා නිවැරදිව භාවිතා කරන ආකාරය.",
+        "ta": "பாரம்பரிய VLOOKUP மற்றும் நவீன XLOOKUP ஆகியவற்றை ஒப்பிட்டு, எவ்வாறு பயன்படுத்துவது எனக் கற்றுக்கொள்ளுங்கள்."
+      }
+    },
+    {
+      "id": "sumifs-countifs-guide",
+      "htmlFile": "articles/sumifs-countifs-guide.html",
+      "category": "formulas",
+      "level": "Intermediate",
+      "readTime": "6 min",
+      "keywords": "SUMIFS COUNTIFS AVERAGEIFS conditional sum count criteria",
+      "title": {
+        "en": "SUMIFS & COUNTIFS: Multi-Condition Calculations",
+        "si": "SUMIFS සහ COUNTIFS: කොන්දේසි කිහිපයක් යටතේ ගණනය කිරීම්",
+        "ta": "SUMIFS மற்றும் COUNTIFS: பல நிபந்தனைகளுடன் கணக்கிடுதல்"
+      },
+      "summary": {
+        "en": "Calculate totals and counts based on multiple criteria such as region, product category, and date range.",
+        "si": "ප්‍රදේශය, භාණ්ඩ වර්ගය වැනි කොන්දේසි කිහිපයක් එකවර පරීක්ෂා කර එකතුව සහ ගණන ලබා ගන්න.",
+        "ta": "பகுதி, தயாரிப்பு வகை போன்ற பல நிபந்தனைகளின் அடிப்படையில் மொத்தம் மற்றும் எண்ணிக்கையைக் கணக்கிடுங்கள்."
+      }
+    },
+    {
+      "id": "pivot-tables-beginners",
+      "htmlFile": "articles/pivot-tables-beginners.html",
+      "category": "pivots",
+      "level": "Beginner",
+      "readTime": "8 min",
+      "keywords": "Pivot Table summarize rows columns values filters slicers",
+      "title": {
+        "en": "Pivot Tables From Scratch: Summarize Thousands of Rows",
+        "si": "Pivot Tables මුල සිට: විශාල Data ප්‍රමාණයක් සාරාංශ කරමු",
+        "ta": "Pivot Tables அடிப்படைகள்: ஆயிரக்கணக்கான வரிகளைச் சுருக்குதல்"
+      },
+      "summary": {
+        "en": "Turn raw tables into instant summary reports using Rows, Columns, Values, and Slicers without writing formulas.",
+        "si": "කිසිදු Formula එකක් නොලියා විශාල Data Table එකක් තත්පර කිහිපයකින් සාරාංශ වාර්තාවක් බවට පත් කරන්න.",
+        "ta": "எந்த Formula-வும் எழுதாமல், பெரிய Data அட்டவணையை நொடிகளில் சுருக்க அறிக்கையாக மாற்றுங்கள்."
+      }
+    },
+    {
+      "id": "conditional-formatting-rules",
+      "htmlFile": "articles/conditional-formatting-rules.html",
+      "category": "analysis",
+      "level": "Beginner",
+      "readTime": "5 min",
+      "keywords": "Conditional Formatting color scales data bars highlight duplicates",
+      "title": {
+        "en": "Conditional Formatting: Highlight Trends & Duplicates Automatically",
+        "si": "Conditional Formatting: වැදගත් Data සහ Duplicates ඉස්මතු කරමු",
+        "ta": "Conditional Formatting: முக்கிய Data மற்றும் Duplicates-ஐ முன்னிலைப்படுத்துங்கள்"
+      },
+      "summary": {
+        "en": "Use Color Scales, Data Bars, and custom rules to spot top performers and duplicate entries automatically.",
+        "si": "Color Scales සහ Data Bars භාවිතා කර වැඩිම අගයන් සහ Duplicate දත්ත ස්වයංක්‍රීයව වර්ණ ගන්වන්න.",
+        "ta": "Color Scales மற்றும் Data Bars மூலம் முக்கிய தரவுகளையும் நகல்களையும் தானாகவே வண்ணமயமாக்குங்கள்."
+      }
+    },
+    {
+      "id": "essential-keyboard-shortcuts",
+      "htmlFile": "articles/essential-keyboard-shortcuts.html",
+      "category": "shortcuts",
+      "level": "Beginner",
+      "readTime": "4 min",
+      "keywords": "Keyboard Shortcuts Ctrl Shift Arrow Alt F4 absolute reference",
+      "title": {
+        "en": "20 Essential Excel Keyboard Shortcuts to Work 2x Faster",
+        "si": "වැඩ දෙගුණයකින් වේගවත් කරන අත්‍යවශ්‍ය Excel Shortcut Keys",
+        "ta": "வேலையை இருமடங்கு வேகமாக்கும் முக்கிய Excel Shortcut Keys"
+      },
+      "summary": {
+        "en": "Stop reaching for the mouse—master navigation, selection, AutoSum, and F4 absolute reference shortcuts.",
+        "si": "Mouse එක භාවිතය අඩු කර Data Select කිරීම, AutoSum සහ F4 වැනි Shortcut Keys පුහුණු වන්න.",
+        "ta": "Mouse பயன்பாட்டைக் குறைத்து, AutoSum மற்றும் F4 போன்ற Shortcut Keys மூலம் வேகமாகப் பணியாற்றுங்கள்."
+      }
+    },
+    {
+      "id": "if-and-or-logic",
+      "htmlFile": "articles/if-and-or-logic.html",
+      "category": "formulas",
+      "level": "Beginner",
+      "readTime": "6 min",
+      "keywords": "IF AND OR nested IF logical functions decision making",
+      "title": {
+        "en": "IF, AND, OR Functions: Smart Decision-Making Formulas",
+        "si": "IF, AND, OR Functions: ස්වයංක්‍රීය තීරණ ගන්නා Logical Formulas",
+        "ta": "IF, AND, OR Functions: தானியங்கி முடிவுகளை எடுக்கும் Formulas"
+      },
+      "summary": {
+        "en": "Build dynamic Pass/Fail, bonus eligibility, and status rules by combining IF with AND and OR.",
+        "si": "IF සමඟ AND සහ OR භාවිතා කර Pass/Fail, Bonus හෝ Status ස්වයංක්‍රීයව තීරණය කරන Formulas ලියමු.",
+        "ta": "IF உடன் AND மற்றும் OR இணைத்து Pass/Fail, போனஸ் மற்றும் நிலை விதிகளை உருவாக்குங்கள்."
+      }
+    },
+    {
+      "id": "index-match-combo",
+      "htmlFile": "articles/index-match-combo.html",
+      "category": "formulas",
+      "level": "Advanced",
+      "readTime": "7 min",
+      "keywords": "INDEX MATCH two-way lookup flexible column lookup",
+      "title": {
+        "en": "INDEX & MATCH: The Classic Flexible Lookup Combination",
+        "si": "INDEX සහ MATCH: ඕනෑම පැත්තකින් Data සොයන බලවත් ක්‍රමය",
+        "ta": "INDEX & MATCH: எந்தத் திசையிலும் Data தேடும் சக்திவாய்ந்த முறை"
+      },
+      "summary": {
+        "en": "Master INDEX and MATCH for two-way lookups and full compatibility across all versions of Excel.",
+        "si": "Excel වල සියලුම Versions වල වැඩ කරන INDEX සහ MATCH භාවිතයෙන් නිවැරදිව Data සොයා ගන්න.",
+        "ta": "அனைத்து Excel பதிப்புகளிலும் செயல்படும் INDEX மற்றும் MATCH மூலம் துல்லியமாக Data தேடுங்கள்."
+      }
+    },
+    {
+      "id": "data-validation-dropdowns",
+      "htmlFile": "articles/data-validation-dropdowns.html",
+      "category": "analysis",
+      "level": "Beginner",
+      "readTime": "5 min",
+      "keywords": "Data Validation dropdown list restrict input clean data",
+      "title": {
+        "en": "Data Validation & Dropdown Lists: Prevent Data Entry Errors",
+        "si": "Data Validation සහ Dropdown Lists: වැරදි Data ඇතුළත් කිරීම වළක්වමු",
+        "ta": "Data Validation & Dropdown Lists: தவறான Data உள்ளீட்டைத் தடுக்கவும்"
+      },
+      "summary": {
+        "en": "Create clean dropdown menus inside cells and restrict inputs to valid dates, numbers, or approved lists.",
+        "si": "Cells ඇතුළත Dropdown Lists සාදා අනුමත කළ අගයන් පමණක් ඇතුළත් කිරීමට සකස් කරන ආකාරය.",
+        "ta": "Cells-க்குள் Dropdown பட்டியல்களை உருவாக்கி, சரியான தரவுகளை மட்டுமே உள்ளிட அனுமதியுங்கள்."
+      }
+    },
+    {
+      "id": "text-splitting-functions",
+      "htmlFile": "articles/text-splitting-functions.html",
+      "category": "basics",
+      "level": "Beginner",
+      "readTime": "5 min",
+      "keywords": "TEXTSPLIT LEFT RIGHT MID TRIM CONCAT Text to Columns",
+      "title": {
+        "en": "Text Functions: TEXTSPLIT, LEFT, RIGHT, MID, and TRIM",
+        "si": "Text Functions: TEXTSPLIT, LEFT, RIGHT, MID සහ TRIM භාවිතය",
+        "ta": "Text Functions: TEXTSPLIT, LEFT, RIGHT, MID மற்றும் TRIM"
+      },
+      "summary": {
+        "en": "Split full names into first and last names, extract product codes, and clean extra spaces effortlessly.",
+        "si": "සම්පූර්ණ නම් කොටස් වලට වෙන් කිරීමට සහ අනවශ්‍ය හිස්තැන් ඉවත් කිරීමට Text Formulas භාවිතා කරමු.",
+        "ta": "முழுப் பெயர்களைப் பிரிக்கவும், தேவையற்ற இடைவெளிகளை நீக்கவும் Text Formulas பயன்படுத்துங்கள்."
+      }
+    },
+    {
+      "id": "date-time-formulas",
+      "htmlFile": "articles/date-time-formulas.html",
+      "category": "formulas",
+      "level": "Intermediate",
+      "readTime": "6 min",
+      "keywords": "DATEDIF EOMONTH NETWORKDAYS TODAY WORKDAY date calculations",
+      "title": {
+        "en": "Date & Time Formulas: DATEDIF, EOMONTH, and NETWORKDAYS",
+        "si": "Date & Time Formulas: DATEDIF, EOMONTH සහ NETWORKDAYS",
+        "ta": "Date & Time Formulas: DATEDIF, EOMONTH மற்றும் NETWORKDAYS"
+      },
+      "summary": {
+        "en": "Calculate exact age, employee tenure, month-end due dates, and working days excluding weekends.",
+        "si": "වයස, සේවා කාලය, මාසයේ අවසන් දිනය සහ සති අන්ත හැර වැඩ කරන දින ගණන නිවැරදිව ගණනය කරමු.",
+        "ta": "வயது, பணிக்காலம், மாத இறுதித் தேதி மற்றும் வேலை நாட்களைத் துல்லியமாகக் கணக்கிடுங்கள்."
+      }
+    },
+    {
+      "id": "xlookup-multiple-criteria",
+      "htmlFile": "articles/xlookup-multiple-criteria.html",
+      "category": "formulas",
+      "level": "Advanced",
+      "readTime": "7 min",
+      "keywords": "XLOOKUP multiple criteria boolean logic AND lookup",
+      "title": {
+        "en": "XLOOKUP with Multiple Criteria: Advanced Lookup Technique",
+        "si": "කොන්දේසි කිහිපයක් යටතේ XLOOKUP භාවිතා කරන Advance ක්‍රමය",
+        "ta": "பல நிபந்தனைகளுடன் XLOOKUP பயன்படுத்தும் மேம்பட்ட முறை"
+      },
+      "summary": {
+        "en": "Look up prices or records matching two or more columns simultaneously using boolean multiplication in XLOOKUP.",
+        "si": "Columns කිහිපයක අගයන් එකවර ගලපා අදාළ දත්තය සොයා ගැනීමට XLOOKUP භාවිතා කරන ආකාරය.",
+        "ta": "இரண்டு அல்லது அதற்கு மேற்பட்ட Columns-ஐ ஒரே நேரத்தில் பொருத்தி XLOOKUP மூலம் தரவைத் தேடுங்கள்."
+      }
+    },
+    {
+      "id": "pivot-charts-dashboards",
+      "htmlFile": "articles/pivot-charts-dashboards.html",
+      "category": "pivots",
+      "level": "Intermediate",
+      "readTime": "8 min",
+      "keywords": "Pivot Chart Slicers Timeline interactive dashboard KPI",
+      "title": {
+        "en": "Pivot Charts & Slicers: Build an Interactive Excel Dashboard",
+        "si": "Pivot Charts සහ Slicers: Interactive Excel Dashboard එකක් සාදමු",
+        "ta": "Pivot Charts & Slicers: ஊடாடும் Excel Dashboard உருவாக்குங்கள்"
+      },
+      "summary": {
+        "en": "Connect Pivot Charts with Slicers and Timelines so managers can filter visual reports with one click.",
+        "si": "Pivot Charts සමඟ Slicers සහ Timelines සම්බන්ධ කර එක් Click එකකින් වෙනස් වන Dashboard එකක් සාදන්න.",
+        "ta": "Pivot Charts உடன் Slicers மற்றும் Timelines இணைத்து ஒரே Click-ல் மாறும் Dashboard உருவாக்குங்கள்."
+      }
+    },
+    {
+      "id": "freeze-panes-print-setup",
+      "htmlFile": "articles/freeze-panes-print-setup.html",
+      "category": "basics",
+      "level": "Beginner",
+      "readTime": "5 min",
+      "keywords": "Freeze Panes Print Titles Fit Sheet on One Page Page Layout",
+      "title": {
+        "en": "Freeze Panes & Print Setup: Fit Wide Sheets Cleanly on A4",
+        "si": "Freeze Panes සහ Print Setup: විශාල Sheets පිළිවෙලට A4 පිටුවකට Print කරමු",
+        "ta": "Freeze Panes & Print Setup: பெரிய Sheets-ஐ A4 தாளில் அழகாக Print செய்தல்"
+      },
+      "summary": {
+        "en": "Keep header rows visible while scrolling and repeat title rows on every printed page without cutting columns.",
+        "si": "Scroll කරන විට Header Row එක නොසෙල්වී තබා ගැනීම සහ Columns කැපී නොයන ලෙස Print සැකසීම.",
+        "ta": "Scroll செய்யும்போது தலைப்பு வரிசையை நிலையாக வைத்திருக்கவும், பக்கங்களைச் சரியாக Print செய்யவும் கற்றுக்கொள்ளுங்கள்."
+      }
+    },
+    {
+      "id": "iferror-fixing-errors",
+      "htmlFile": "articles/iferror-fixing-errors.html",
+      "category": "analysis",
+      "level": "Intermediate",
+      "readTime": "5 min",
+      "keywords": "IFERROR #N/A #VALUE! #REF! #DIV/0! error handling",
+      "title": {
+        "en": "IFERROR & Fixing Common Excel Errors (#N/A, #VALUE!, #REF!)",
+        "si": "IFERROR සහ Excel Errors (#N/A, #VALUE!, #REF!) නිවැරදි කරන ආකාරය",
+        "ta": "IFERROR மற்றும் Excel பிழைகளை (#N/A, #VALUE!, #REF!) சரிசெய்தல்"
+      },
+      "summary": {
+        "en": "Understand what each Excel error code means and wrap formulas in IFERROR for clean, professional reports.",
+        "si": "#N/A, #DIV/0!, #VALUE! වැනි Errors ඇතිවීමට හේතු හඳුනාගෙන IFERROR මගින් වාර්තා පිරිසිදුව තබා ගන්න.",
+        "ta": "ஒவ்வொரு Excel பிழையின் அர்த்தத்தையும் அறிந்து, IFERROR மூலம் அறிக்கைகளைத் தெளிவாக வைத்திருங்கள்."
+      }
+    },
+    {
+      "id": "flash-fill-paste-special",
+      "htmlFile": "articles/flash-fill-paste-special.html",
+      "category": "shortcuts",
+      "level": "Beginner",
+      "readTime": "4 min",
+      "keywords": "Flash Fill Ctrl+E Paste Special Values Transpose Ctrl+Alt+V",
+      "title": {
+        "en": "Flash Fill & Paste Special Tricks Every User Should Know",
+        "si": "Data Entry වේගවත් කරන Flash Fill සහ Paste Special රහස් ක්‍රම",
+        "ta": "Data உள்ளீட்டை வேகமாக்கும் Flash Fill & Paste Special தந்திரங்கள்"
+      },
+      "summary": {
+        "en": "Auto-extract patterns with Ctrl+E and use Paste Special to copy values only or transpose rows into columns.",
+        "si": "Ctrl+E මගින් රටා හඳුනාගෙන Data පිරවීමට සහ Paste Special මගින් Values පමණක් Copy කිරීමට ඉගෙන ගන්න.",
+        "ta": "Ctrl+E மூலம் வடிவங்களைத் தானாக நிரப்பவும், Paste Special மூலம் Values மட்டும் Copy செய்யவும் கற்றுக்கொள்ளுங்கள்."
+      }
     }
   ]
 }
